@@ -1,0 +1,259 @@
+# TAG role (G general A admiral M cabinet F female P prince R ruler), then id date primary skill Russian|English
+FRA G
+berthier 1753.11.20 89 Луи-Александр Бертье|Louis-Alexandre Berthier
+moncey 1754.7.31 78 Бон Адриен де Монсей|Bon-Adrien de Moncey
+jourdan 1762.4.29 80 Жан-Батист Журдан|Jean-Baptiste Jourdan
+massena 1758.5.6 94 Андре Массена|André Masséna
+augereau 1757.10.21 80 Пьер Ожеро|Pierre Augereau
+bernadotte 1763.1.26 82 Жан-Батист Бернадот|Jean-Baptiste Bernadotte
+soult 1769.3.29 93 Никола Сульт|Nicolas Soult
+brune 1763.3.13 76 Гийом Брюн|Guillaume Brune
+lannes 1769.4.10 94 Жан Ланн|Jean Lannes
+mortier 1768.2.13 81 Эдуар Мортье|Édouard Mortier
+ney 1769.1.10 88 Мишель Ней|Michel Ney
+davout 1770.5.10 97 Луи Никола Даву|Louis-Nicolas Davout
+bessieres 1768.8.6 85 Жан-Батист Бессьер|Jean-Baptiste Bessières
+kellermann 1735.5.28 81 Франсуа Келлерман|François Kellermann
+lefebvre 1755.10.25 79 Франсуа Лефевр|François Lefebvre
+perignon 1754.5.31 72 Доминик Периньон|Dominique Pérignon
+serurier 1742.12.8 75 Жан-Матье Серюрье|Jean-Mathieu Sérurier
+marmont 1774.7.20 82 Огюст Мармон|Auguste Marmont
+suchet 1770.3.2 88 Луи-Габриэль Сюше|Louis-Gabriel Suchet
+gudin 1768.2.13 83 Шарль Гюден|Charles-Étienne Gudin
+friant 1758.9.18 87 Луи Фриан|Louis Friant
+morand 1771.6.4 81 Шарль Моран|Charles Morand
+vandamme 1770.11.5 79 Доминик Вандам|Dominique Vandamme
+saint_hilaire 1766.8.4 83 Луи де Сент-Илер|Louis de Saint-Hilaire
+drouet 1765.7.29 78 Жан-Батист Друэ д’Эрлон|Jean-Baptiste Drouet d’Erlon
+oudinot 1767.4.25 82 Никола Удино|Nicolas Oudinot
+junot 1771.10.23 75 Жан-Андош Жюно|Jean-Andoche Junot
+lasalle 1775.5.10 87 Антуан Лассаль|Antoine Lasalle
+grouchy 1766.10.23 78 Эммануэль Груши|Emmanuel de Grouchy
+FRA A
+villeneuve 1763.12.31 65 Пьер-Шарль Вильнёв|Pierre-Charles Villeneuve
+ganteaume 1755.4.13 77 Оноре Гантом|Honoré Ganteaume
+missiessy 1756.4.23 76 Эдуар де Миссиесси|Édouard de Missiessy
+dumanoir 1770.8.2 66 Пьер Дюмануар|Pierre Dumanoir
+de_cres 1761.6.18 77 Дени Декре|Denis Decrès
+FRA M
+talleyrand 1754.2.2 98 Шарль Морис де Талейран|Charles-Maurice de Talleyrand
+fouche 1759.5.21 91 Жозеф Фуше|Joseph Fouché
+gaudin 1756.1.16 92 Мартен Мишель Годен|Martin-Michel Gaudin
+cambaceres 1753.10.18 95 Жан-Жак де Камбасерес|Jean-Jacques de Cambacérès
+lebrun 1739.3.19 84 Шарль-Франсуа Лебрен|Charles-François Lebrun
+champagny 1756.8.4 79 Жан-Батист де Шампаньи|Jean-Baptiste de Champagny
+FRA F
+josephine 1763.6.23 82 Жозефина де Богарне|Joséphine de Beauharnais
+hortense 1783.4.10 72 Гортензия де Богарне|Hortense de Beauharnais
+letizia 1750.8.24 77 Летиция Рамолино|Letizia Ramolino
+caroline 1782.3.25 82 Каролина|Caroline
+pauline 1780.10.20 74 Полина|Pauline
+julie 1771.12.26 62 Жюли Клари|Julie Clary
+desiree 1777.11.8 67 Дезире Клари|Désirée Clary
+FRA P
+charles 1802.10.10 50 Наполеон Шарль|Napoléon Charles
+louisjr 1804.10.11 50 Наполеон Луи|Napoléon Louis
+achille 1801.1.21 50 Ашиль Мюрат|Achille Murat
+oscar 1799.7.4 55 Оскар Бернадот|Oscar Bernadotte
+ITA G
+eugene 1781.9.3 81 Евгений Богарне|Eugène de Beauharnais
+pino 1760.9.8 76 Доменико Пино|Domenico Pino
+RUS G
+kutuzov 1745.9.16 96 Михаил Кутузов|Mikhail Kutuzov
+bagration 1765.1.1 93 Пётр Багратион|Pyotr Bagration
+barclay 1761.12.27 94 Михаил Барклай-де-Толли|Michael Barclay de Tolly
+bux 1750.9.14 77 Фёдор Буксгевден|Friedrich von Buxhoeveden
+bennigsen 1745.2.10 83 Леонтий Беннигсен|Levin von Bennigsen
+dokhturov 1756.10.26 83 Дмитрий Дохтуров|Dmitry Dokhturov
+miloradovich 1771.10.12 85 Михаил Милорадович|Mikhail Miloradovich
+langeron 1763.1.24 79 Александр Ланжерон|Alexandre de Langeron
+platov 1753.8.19 87 Матвей Платов|Matvei Platov
+tolstoy 1761.1.1 72 Пётр Толстой|Pyotr Tolstoy
+essen 1752.1.1 72 Иван Эссен|Ivan Essen
+tsitsianov 1754.9.19 84 Павел Цицианов|Pavel Tsitsianov
+konstantin 1779.5.8 73 Константин Павлович|Konstantin Pavlovich
+RUS A
+ushakov 1745.2.24 97 Фёдор Ушаков|Fyodor Ushakov
+senyavin 1763.8.17 92 Дмитрий Сенявин|Dmitry Senyavin
+chichagov 1767.7.8 76 Павел Чичагов|Pavel Chichagov
+mordvinov 1754.4.28 79 Николай Мордвинов|Nikolay Mordvinov
+RUS M
+czartoryski 1770.1.14 90 Адам Чарторыйский|Adam Czartoryski
+kochubey 1768.11.22 86 Виктор Кочубей|Viktor Kochubey
+speransky 1772.1.12 95 Михаил Сперанский|Mikhail Speransky
+aracheev 1769.10.4 82 Алексей Аракчеев|Alexey Arakcheyev
+derzhavin 1743.7.14 81 Гавриил Державин|Gavriil Derzhavin
+RUS F
+elizaveta 1779.1.24 76 Елизавета Алексеевна|Elizabeth Alexeievna
+maria 1759.10.25 84 Мария Фёдоровна|Maria Feodorovna
+anna 1795.1.18 65 Анна Павловна|Anna Pavlovna
+ekaterina 1788.5.21 76 Екатерина Павловна|Catherine Pavlovna
+RUS P
+nikolai 1796.7.6 74 Николай Павлович|Nicholas Pavlovich
+mikhail 1798.2.8 66 Михаил Павлович|Michael Pavlovich
+GBR G
+wellesley 1769.5.1 94 Артур Уэлсли|Arthur Wellesley
+moore 1761.11.13 89 Джон Мур|John Moore
+york 1763.8.16 73 Фредерик Август|Frederick Augustus
+baird 1757.12.6 80 Дэвид Бэрд|David Baird
+craig 1748.1.1 73 Джеймс Крейг|James Craig
+cathcart 1755.9.17 77 Уильям Кэткарт|William Cathcart
+GBR A
+nelson 1758.9.29 99 Горацио Нельсон|Horatio Nelson
+collingwood 1748.9.26 94 Катберт Коллингвуд|Cuthbert Collingwood
+cornwallis 1744.2.10 89 Уильям Корнуоллис|William Cornwallis
+calder 1745.7.2 78 Роберт Кальдер|Robert Calder
+keith 1746.1.7 86 Джордж Эльфинстон|George Elphinstone
+duckworth 1748.2.9 82 Джон Дакворт|John Duckworth
+saumarez 1757.3.11 88 Джеймс Сумарес|James Saumarez
+sidney 1764.6.21 85 Сидней Смит|Sidney Smith
+william 1765.8.21 68 Уильям Генри|William Henry
+GBR M
+pitt 1759.5.28 96 Уильям Питт Младший|William Pitt the Younger
+castlereagh 1769.6.18 90 Роберт Стюарт, виконт Каслри|Viscount Castlereagh
+mulgrave 1755.2.14 79 Генри Фиппс, лорд Малгрейв|Lord Mulgrave
+fox 1749.1.24 88 Чарльз Джеймс Фокс|Charles James Fox
+GBR F
+charlotte 1744.5.19 76 Шарлотта Мекленбургская|Charlotte of Mecklenburg
+brunswick 1768.5.17 59 Каролина Брауншвейгская|Caroline of Brunswick
+princess 1796.1.7 68 Шарлотта Августа|Charlotte Augusta
+GBR P
+george 1762.8.12 64 Георг Август|George Augustus
+edward 1767.11.2 69 Эдуард Август|Edward Augustus
+ernest 1771.6.5 69 Эрнст Август|Ernest Augustus
+HAB G
+karl 1771.9.5 94 Карл|Charles
+john 1782.1.20 74 Иоганн|John
+ferdinand 1781.4.25 71 Фердинанд Карл|Ferdinand Karl
+mack 1752.8.25 60 Карл Мак фон Лейберих|Karl Mack von Leiberich
+schwarzenberg 1771.4.18 87 Карл Шварценберг|Karl von Schwarzenberg
+liechtenstein 1760.6.26 84 Иоганн Лихтенштейн|Johann von Liechtenstein
+kienmayer 1755.1.17 79 Михаэль Кинмайер|Michael von Kienmayer
+hiller 1754.10.13 81 Иоганн Гиллер|Johann von Hiller
+auersperg 1741.1.1 64 Карл Ауэрсперг|Karl von Auersperg
+weyrother 1755.1.1 63 Франц фон Вейротер|Franz von Weyrother
+HAB M
+cobenzl 1753.11.21 79 Людвиг Кобенцль|Ludwig von Cobenzl
+stadion 1763.6.18 86 Иоганн Филипп Стадион|Johann Philipp von Stadion
+metternich 1773.5.15 97 Клеменс фон Меттерних|Klemens von Metternich
+HAB F
+theresa 1772.6.6 73 Мария Терезия Неаполитанская|Maria Theresa of Naples
+louise 1791.12.12 68 Мария Луиза|Marie Louise
+leopoldina 1797.1.22 78 Мария Леопольдина|Maria Leopoldina
+HAB P
+ferd 1793.4.19 42 Фердинанд|Ferdinand
+franzkarl 1802.12.17 52 Франц Карл|Franz Karl
+PRU G
+blucher 1742.12.16 90 Гебхард Блюхер|Gebhard von Blücher
+hohenlohe 1746.1.31 70 Фридрих Гогенлоэ|Friedrich von Hohenlohe
+scharnhorst 1755.11.12 93 Герхард Шарнхорст|Gerhard von Scharnhorst
+gneisenau 1760.10.27 89 Август Гнейзенау|August von Gneisenau
+ruchel 1754.7.21 70 Эрнст Рюхель|Ernst von Rüchel
+PRU M
+hardenberg 1750.5.31 91 Карл Август Гарденберг|Karl August von Hardenberg
+stein 1757.10.25 94 Генрих фон Штейн|Heinrich vom Stein
+PRU F
+luise 1776.3.10 88 Луиза Мекленбургская|Louise of Mecklenburg
+alexandra 1798.7.13 67 Шарлотта|Charlotte
+PRU P
+fw 1795.10.15 69 Фридрих Вильгельм|Frederick William
+wilhelm 1797.3.22 78 Вильгельм|William
+carl 1801.6.29 65 Карл|Charles
+SPA A
+gravina 1756.8.12 89 Федерико Гравина|Federico Gravina
+churruca 1761.9.27 89 Косме Чуррука|Cosme Churruca
+alava 1750.10.24 80 Игнасио Мария де Алава|Ignacio María de Álava
+cisneros 1756.1.6 78 Бальтасар Идальго де Сиснерос|Baltasar Hidalgo de Cisneros
+SPA G
+castanos 1758.4.22 83 Франсиско Кастаньос|Francisco Castaños
+cuesta 1741.5.9 72 Грегорио де ла Куэста|Gregorio de la Cuesta
+SPA M
+godoy 1767.5.12 80 Мануэль Годой|Manuel Godoy
+cevallos 1759.8.1 74 Педро Севальос|Pedro Cevallos
+SPA F
+parma 1751.12.9 72 Мария Луиза Пармская|Maria Luisa of Parma
+SPA P
+fernando 1784.10.14 52 Фердинанд|Ferdinand
+carlos 1788.3.29 64 Карлос|Carlos
+francisco 1794.3.10 55 Франсиско|Francisco
+UBV R
+max 1756.5.27 81 Максимилиан Иосиф|Maximilian Joseph
+UBV G
+deroy 1743.12.11 80 Бернхард фон Дерой|Bernhard von Deroy
+wrede 1767.4.29 84 Карл фон Вреде|Karl von Wrede
+UBV M
+montgelas 1759.9.12 93 Максимилиан фон Монжела|Maximilian von Montgelas
+NED R
+schimmelpenninck 1761.10.31 86 Рютгер Ян Схиммелпеннинк|Rutger Jan Schimmelpenninck
+NED G
+dumonceau 1760.11.7 76 Жан-Батист Дюмонсо|Jean-Baptiste Dumonceau
+NED A
+verhuell 1764.2.11 79 Карел Вер Хюэлл|Carel Ver Huell
+SWE G
+armfelt 1757.3.31 78 Густав Мориц Армфельт|Gustaf Mauritz Armfelt
+klingspor 1743.12.7 64 Вильгельм Клингспор|Wilhelm Klingspor
+SWE A
+cederstrom 1764.5.25 79 Рудольф Седерстрём|Rudolf Cederström
+SWE F
+frederika 1781.3.12 71 Фредерика Баденская|Frederica of Baden
+SWE P
+gustav 1799.11.9 62 Густав|Gustav
+DAN A
+olfert 1747.8.4 83 Ольферт Фишер|Olfert Fischer
+DAN M
+bernstorff 1769.11.14 83 Кристиан Бернсторф|Christian Bernstorff
+POR G
+almeida 1759.2.18 74 Бернардин Фрейре де Андраде|Bernardim Freire de Andrade
+POR P
+joao 1767.5.13 72 Жуан|João
+POR F
+carlota 1775.4.25 72 Карлота Жоакина|Carlota Joaquina
+POR P
+pedro 1798.10.12 75 Педру|Pedro
+miguel 1802.10.26 69 Мигел|Miguel
+NAP F
+carolina 1752.8.13 81 Мария Каролина Австрийская|Maria Carolina of Austria
+NAP P
+francesco 1777.8.19 65 Франциск|Francis
+TUR M
+sahin 1747.1.1 77 Кёр Юсуф Зия-паша|Kör Yusuf Ziya Pasha
+TUR P
+mahmud 1785.7.20 83 Махмуд|Mahmud
+USA M
+madison 1751.3.16 92 Джеймс Мэдисон|James Madison
+gallatin 1761.1.29 94 Альберт Галлатин|Albert Gallatin
+dearborn 1751.2.23 76 Генри Дирборн|Henry Dearborn
+USA G
+wilkinson 1757.3.24 61 Джеймс Уилкинсон|James Wilkinson
+USA A
+preble 1761.8.15 84 Эдвард Пребл|Edward Preble
+decatur 1779.1.5 85 Стивен Декейтер|Stephen Decatur
+RUS P
+paul 1754.10.1 68 Павел Петрович|Paul Petrovich
+HAB P
+leopold 1747.5.5 85 Леопольд|Leopold
+HAB F
+luisa 1745.11.24 66 Мария Луиза Испанская|Maria Luisa of Spain
+FRA P
+carlo 1746.3.27 68 Карло|Carlo
+FRA F
+zenaide 1801.7.8 62 Зенаида|Zénaïde
+charlotteb 1802.10.31 64 Шарлотта|Charlotte
+letiziam 1802.4.26 61 Летиция Мюрат|Letizia Murat
+FRA P
+lucienm 1803.5.16 62 Люсьен Мюрат|Lucien Murat
+GBR F
+royal 1766.9.29 65 Шарлотта Матильда|Charlotte Matilda
+augusta 1768.11.8 63 Августа София|Augusta Sophia
+elizabeth 1770.5.22 68 Елизавета|Elizabeth
+mary 1776.4.25 69 Мария|Mary
+sophia 1777.11.3 60 София|Sophia
+amelia 1783.8.7 60 Амелия|Amelia
+GBR P
+augustus 1773.1.27 65 Август Фредерик|Augustus Frederick
+adolphus 1774.2.24 68 Адольф Фредерик|Adolphus Frederick
+PRU F
+friederike 1803.2.23 62 Александрина|Alexandrine
+SWE F
+sofia 1801.5.21 60 София Вильгельмина|Sophie Wilhelmine
+amelias 1805.2.22 60 Амалия|Amalia

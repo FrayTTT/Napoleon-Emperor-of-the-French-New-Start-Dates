@@ -1,0 +1,35 @@
+# country, recruitment target (levels), corps as location:infantry:cavalry:artillery[:leader]
+FRA 200 hanover:5:2:1:bernadotte utrecht:6:2:1:marmont bruges:8:3:2:davout boulogne_sur_mer:11:4:2:soult arras:5:2:1:lannes calais:6:2:1:ney brest:4:1:1:augereau amiens:1:14:2:brg_joachim_1806 paris:3:2:1:bessieres turin:9:4:2:massena genoa:4:1:1:jourdan strasbourg:4:2:1:lefebvre lyon:3:1:1:moncey toulon:2:0:1 bordeaux:2:0:1
+RUS 240 grodno:8:4:2:kutuzov vilnius:5:2:1:bagration minsk:7:3:2:bux kyiv:7:3:2:dokhturov smolensk:5:3:1:bennigsen neva:6:4:2:konstantin moscow:7:3:2:miloradovich riga:5:2:1:tolstoy poltava:3:8:1:platov tbilisi:5:2:2:tsitsianov astrakhan:4:1:1 kazan:4:1:1 novgorod:5:2:1:barclay pskov:4:2:1:essen corfu:2:0:1 chernihiv:5:2:1:langeron tver:4:2:1
+HAB 160 linz:10:4:2:mack salzburg:6:3:1:ferdinand innsbruck:8:3:2:john verona:10:4:2:karl padova:8:3:2:hiller venice:6:2:1:liechtenstein vienna:6:4:2:schwarzenberg prague:5:3:1:kienmayer brno:5:2:1 olomouc:4:2:1 graz:4:1:1 lviv:5:2:1
+HUN 36 buda:5:4:1 pest:4:4:1
+PRU 125 berlin:8:5:2:scharnhorst magdeburg:6:3:2:ruchel wroclaw:7:4:2:hohenlohe potsdam:5:3:1 stettin:5:4:1:blucher warsaw:5:2:1 poznan:4:2:1 konigsberg:6:3:1:gneisenau gdansk:3:1:1
+GBR 112 london:6:3:1:york dover:5:2:1:moore portsmouth:4:1:1:baird plymouth:3:1:1 dublin:5:2:1:cathcart cork:3:1:1 york:3:2:1 edinburgh:3:1:1 manchester:3:2:1 winchester:3:1:1:wellesley gibraltar:2:0:1
+SPA 85 madrid:6:3:2:cuesta cadiz:4:1:1:castanos barcelona:5:2:1 valencia:4:2:1 zaragoza:4:2:1 pamplona:3:1:1 ferrol:2:1:1
+TUR 90 constantinople:9:4:2 edirne:6:3:2 ankara:5:4:1 smyrna:5:2:1 damascus:4:4:1 cairo:5:3:1
+SWE 32 stockholm:4:2:1:klingspor stralsund:3:1:1:armfelt malmo:2:1:1 uppsala:2:1:0
+DAN 23 kobenhavn:3:2:1 kiel:3:1:1 oslo:2:0:1
+UBV 20 munich:4:1:1:deroy augsburg:2:2:1:wrede
+WUR 9 stuttgart:2:1:1
+SAX 15 dresden:3:2:1 leipzig:1:1:0
+BDE 6 heidelberg:1:1:1
+ITA 23 milano:4:2:1:eugene mantova:2:1:1:pino
+NED 18 amsterdam:3:1:1:dumonceau rotterdam:2:1:1
+NAP 25 naples:4:2:1 palermo:2:1:1
+POR 23 lisbon:5:2:1:almeida
+USA 6 shackamaxon:1:0:1:wilkinson
+IRA 26 tabriz:4:4:1 isfahan:3:3:1
+QNG 160 dadu:10:6:2 guangzhou:6:2:1
+# fleets, ships by category (heavy, light, transport)
+@ GBR portsmouth:27:16:9 plymouth:22:13:7 london:16:10:6 gibraltar:8:6:3 cork:6:5:2
+@ FRA brest:21:9:4 toulon:8:5:3 rochefort:5:3:2 dunkirk:2:4:5
+@ SPA cadiz:15:7:3 ferrol:6:4:2 cartagena:6:3:2
+@ RUS neva:19:10:5 riga:6:4:2 corfu:5:3:2
+@ HAB venice:2:3:2 trieste:1:2:2
+@ SWE stockholm:10:6:4
+@ DAN kobenhavn:12:6:4
+@ POR lisbon:7:5:3
+@ NED amsterdam:6:4:3 rotterdam:3:3:2
+@ NAP naples:2:4:3
+@ TUR constantinople:14:8:5
+@ USA shackamaxon:0:6:2
