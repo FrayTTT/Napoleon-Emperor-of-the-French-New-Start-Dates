@@ -53,6 +53,15 @@ for pop,goal in [(0,0),(1,1),(8,2),(20,4),(40,8),(80,10)]:
             assert current==max(level,min(goal,cap))
 assert 'tc_setup_economy = yes' in action.split('monthly_country_pulse =')[1]
 assert 'add_gold' not in effects
+assert effects.count('set_variable = tc_fiscal_06')==1
+assert 'NOT = { has_variable = tc_fiscal_06 }' in action.split('monthly_country_pulse =')[1]
+for tag,floor in [('HAB','0.77'),('GBR','0.43')]:
+    district='tc_'+tag.lower()+'_district'
+    block=effects.split('set_variable = tc_fiscal_06')[1].split('limit = { tag = '+tag+' }')[1].split('every_owned_location = {')[1].split('\n            }')[0]
+    assert 'continent = continent:europe' in block and district in block
+    assert 'local_control < '+floor in block and 'value = '+floor+' subtract = local_control' in block
+    assert 'remove_location_modifier = '+district in action and district+' = {' in modifiers
+    assert all('NOT = { tag = '+tag+' }' in line for line in action.splitlines() if 'monthly_balance < 0' in line)
 buildings=read(setup/'07_cities_and_buildings.txt')
 towns=set(re.findall(r'(\w+) = \{ rank = ',buildings))
 template=read(out/'in_game/common/town_setups/tc1805.txt')

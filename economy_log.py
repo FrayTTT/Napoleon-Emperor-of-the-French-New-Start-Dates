@@ -20,7 +20,7 @@ def field(k,i):
  j=a.find(key(k)+b'\1\0',i,i+24000)
  if j<0:raise ValueError(k)
  return j+len(key(k))+2
-def report(tag):
+def report(tag,breakdown=False):
  original=tag
  ref=b'>\r'+struct.pack('<H',names.index(tag))
  short=b'@\r'+bytes([names.index(tag)]) if names.index(tag)<256 else ref
@@ -43,9 +43,19 @@ def report(tag):
   return vals
  incomes=arr('monthly_gold');balances=arr('recent_balance')
  assert incomes[-1]==inc and inc-exp==balances[-1] and len(balances)==date.month-9
+ if breakdown:
+  military=[value(field('last_months_'+kind+'_maintenance',i))[0] for kind in ('army','navy','fort')]
+  assert 0<=sum(military)<=exp
+  return [date.isoformat(),tag,*[f'{x/100000:.2f}'.replace('.',',') for x in (inc,exp,*military,exp-sum(military),balances[-1])]]
  return [original,tag,*[round(x/100000,2) for x in (inc,exp,*balances,value(field('last_months_tax_income',i))[0])]]
 
 folder=pathlib.Path(__file__).resolve().parent
+if sys.argv[2:]==['--maintenance']:
+ w=csv.writer(sys.stdout,delimiter=';',lineterminator='\n')
+ w.writerow(['Save','Tag','Income','Expense','Army','Navy','Forts','Other expenses','Balance'])
+ for tag in ('HAB','GBR'):
+  w.writerow(report(tag,breakdown=True))
+ sys.exit(0)
 rows=[report(r['Country']) for r in csv.DictReader((folder/'balance.csv').open())]
 if date.month==11:
  with (folder/'comparison_1805_12.csv').open(encoding='utf-8-sig') as f:

@@ -14,7 +14,7 @@ assert meta['id']=='eu5_new_start_dates' and meta['version']=='1.2.0'
 if out.exists():
     assert not out.is_symlink() and json.loads(read(out/'.metadata/metadata.json'))['id']=='coalition1805'
     shutil.rmtree(out)
-put('.metadata/metadata.json',json.dumps(dict(name='1805 | The Third Coalition',id='coalition1805',version='0.5.0',supported_game_version='1.4.*',short_description='1 September 1805. Local alpha based on New Start Dates 1.2.0.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
+put('.metadata/metadata.json',json.dumps(dict(name='1805 | The Third Coalition',id='coalition1805',version='0.6.0',supported_game_version='1.4.*',short_description='1 September 1805. Local alpha based on New Start Dates 1.2.0.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
 date='1805.9.1'
 folder='main_menu/setup/1805/'
 old=src/'main_menu/setup/1807'
@@ -346,6 +346,8 @@ put('main_menu/common/scenarios/coalition.txt',sc)
 label('bookmark_1805_name','Третья коалиция','The Third Coalition')
 label('bookmark_1805_desc','1 сентября 1805 года. Великая армия уходит от Ла-Манша к Рейну. Австрия готовит вторжение в Баварию, а русские войска ещё далеко. В Кадисе стоят корабли Вильнёва.','1 September 1805. The Grande Armée leaves the Channel for the Rhine. Austrian troops prepare to enter Bavaria while Russian reinforcements are still far away. Villeneuve lies at Cádiz.')
 label('tc_french_finance','Управление прямых налогов','Directorate of Direct Taxes')
+label('tc_hab_district','Окружные управления','District offices')
+label('tc_gbr_district','Акцизные управления','Excise offices')
 label('tc_austrian_finance','Придворная палата','Court Treasury')
 label('tc_british_finance','Налог на доходы','Income Tax')
 label('tc_qing_finance','Земельные подати Цин','Qing land revenue')
@@ -442,12 +444,25 @@ tc_french_finance = {
 }
 tc_austrian_finance = {
     game_data = { category = country }
-    tax_income_efficiency = 0.65
-    army_maintenance_efficiency = 0.15
+    tax_income_efficiency = 1.45
+    army_maintenance_efficiency = 0.35
+    navy_maintenance_efficiency = 0.20
+    global_production_efficiency = 0.10
 }
 tc_british_finance = {
     game_data = { category = country }
-    tax_income_efficiency = 0.32
+    tax_income_efficiency = 1.12
+    army_maintenance_efficiency = 0.20
+    navy_maintenance_efficiency = 0.20
+    global_production_efficiency = 0.10
+}
+tc_hab_district = {
+    game_data = { category = location }
+    local_max_control = 0.57
+}
+tc_gbr_district = {
+    game_data = { category = location }
+    local_max_control = 0.26
 }
 tc_qing_finance = {
     game_data = { category = country }
@@ -561,9 +576,35 @@ tc_setup_economy = {
             }''' % (threshold, level) for level,threshold in enumerate((1,8,20,20,40,40,40,40,80,80),1)) + '''
         }
     }
+    if = {
+        limit = { OR = { tag = HAB tag = GBR } NOT = { has_variable = tc_fiscal_06 } }
+        set_variable = tc_fiscal_06
+        if = { limit = { has_country_modifier = tc_budget } remove_country_modifier = tc_budget }
+        if = { limit = { has_country_modifier = tc_excise } remove_country_modifier = tc_excise }
+''' + ''.join(f'''
+        if = {{
+            limit = {{ tag = {tag} }}
+            every_owned_location = {{
+                limit = {{ continent = continent:europe }}
+                add_location_modifier = {{ modifier = tc_{tag.lower()}_district years = -1 mode = add_and_extend }}
+                if = {{
+                    limit = {{ local_control < {floor} }}
+                    change_control = {{ value = {floor} subtract = local_control }}
+                }}
+            }}
+        }}
+''' for tag,floor in [('HAB','0.77'),('GBR','0.43')]) + '''
+    }
 }
 ''')
 put('in_game/common/on_action/coalition.txt','''
+on_location_changed_owner = { on_actions = { tc_clear_district } }
+tc_clear_district = {
+ effect = {
+    if = { limit = { has_location_modifier = tc_hab_district } remove_location_modifier = tc_hab_district }
+    if = { limit = { has_location_modifier = tc_gbr_district } remove_location_modifier = tc_gbr_district }
+ }
+}
 on_game_started_after_lobby = { on_actions = { tc_start } }
 tc_start = {
  effect = {
@@ -582,15 +623,19 @@ tc_economy = {
         limit = { has_global_variable = tc_ready has_country_modifier = tc_logistics }
         # Migrate 0.1 campaigns only once. Never rerun fleet or treasury setup.
         if = {
-            limit = { OR = { NOT = { has_variable = tc_fiscal_03 } AND = { tag = QNG NOT = { has_country_modifier = tc_qing_finance } } } }
+            limit = { OR = {
+                NOT = { has_variable = tc_fiscal_03 }
+                AND = { tag = QNG NOT = { has_country_modifier = tc_qing_finance } }
+                AND = { OR = { tag = HAB tag = GBR } NOT = { has_variable = tc_fiscal_06 } }
+            } }
             tc_setup_economy = yes
         }
         if = {
-            limit = { NOT = { tag = FRA } NOT = { tag = QNG } monthly_balance < 0 has_country_modifier = tc_budget NOT = { has_country_modifier = tc_excise } }
+            limit = { NOT = { tag = FRA } NOT = { tag = QNG } NOT = { tag = HAB } NOT = { tag = GBR } monthly_balance < 0 has_country_modifier = tc_budget NOT = { has_country_modifier = tc_excise } }
             add_country_modifier = { modifier = tc_excise months = 3 mode = add_and_extend }
         }
         if = {
-            limit = { NOT = { tag = FRA } NOT = { tag = QNG } monthly_balance < 0 NOT = { has_country_modifier = tc_budget } }
+            limit = { NOT = { tag = FRA } NOT = { tag = QNG } NOT = { tag = HAB } NOT = { tag = GBR } monthly_balance < 0 NOT = { has_country_modifier = tc_budget } }
             add_country_modifier = { modifier = tc_budget months = 6 mode = add_and_extend }
         }
         if = {
