@@ -14,7 +14,7 @@ assert meta['id']=='eu5_new_start_dates' and meta['version']=='1.2.0'
 if out.exists():
     assert not out.is_symlink() and json.loads(read(out/'.metadata/metadata.json'))['id']=='coalition1805'
     shutil.rmtree(out)
-put('.metadata/metadata.json',json.dumps(dict(name='1805 | The Third Coalition',id='coalition1805',version='0.3.0',supported_game_version='1.4.*',short_description='1 September 1805. Local alpha based on New Start Dates 1.2.0.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
+put('.metadata/metadata.json',json.dumps(dict(name='1805 | The Third Coalition',id='coalition1805',version='0.4.0',supported_game_version='1.4.*',short_description='1 September 1805. Local alpha based on New Start Dates 1.2.0.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
 date='1805.9.1'
 folder='main_menu/setup/1805/'
 old=src/'main_menu/setup/1807'
@@ -334,7 +334,10 @@ build=re.sub(r'(\w+) = \{ tag = (\w+) level = (\d+) location = (\w+) \}',update_
 data['07']=cities+'\nbuilding_manager = '+add(build,'\n'.join('\t%s = { tag = %s level = %d location = %s }'%row for row in new))
 for a,b in [('base = -2','base = 2'),('city = 5','city = 10'),('town = 2','town = 5'),('road = 2','road = 3')]:data['14']=data['14'].replace('\t'+a+'\n','\t'+b+'\n')
 
-put('main_menu/common/bookmarks/coalition.txt','bookmark_1805 = { start_date = 1805.9.1 end_date = 1836.12.31 setup_folder = "setup/1805" }\n')
+from institutions import prepare
+apply_regions=prepare(data,geography,inner,urban,pops,owner,src,put,read)
+put('loading_screen/common/defines/zz_tc1805.txt','NGame = {\n    END_DATE = "1850.12.31"\n}\n')
+put('main_menu/common/bookmarks/coalition.txt','bookmark_1805 = { start_date = 1805.9.1 end_date = 1850.12.31 setup_folder = "setup/1805" }\n')
 sc=read(src/'main_menu/common/scenarios/nsd_scenarios.txt')
 sc='\n'.join(inner(sc,m.start()) for m in re.finditer(r'(?m)^(\w+)_1807_scenario = \{',sc)).replace('_1807','_1805')
 put('main_menu/common/scenarios/coalition.txt',sc)
@@ -343,6 +346,7 @@ label('bookmark_1805_desc','1 сентября 1805 года. Великая а�
 label('tc_french_finance','Управление прямых налогов','Directorate of Direct Taxes')
 label('tc_austrian_finance','Придворная палата','Court Treasury')
 label('tc_british_finance','Налог на доходы','Income Tax')
+label('tc_qing_finance','Земельные подати Цин','Qing land revenue')
 label('tc_logistics','Военное снабжение 1805 года','Military supply 1805')
 label('tc_budget','Сокращение военных расходов','Military economies')
 label('tc_levy','Дополнительный набор','Additional recruitment')
@@ -420,6 +424,7 @@ for p in src.rglob('*'):
         if p.name=='nsd_start_dates.txt':
             begin=t.rindex('if = {',0,t.index('current_date = 1807.7.9'))
             t=t[:t.index('if = {')]+inner(t,begin)+'\n\t}\n}\n'
+            t=apply_regions(t)
         t=t.replace('c:SAX ?= { create_union = c:POL }','c:GBR ?= { create_union = c:HAN }')
         if '/advances/' in path:
             t=re.sub(r'(?m)^[ \t]*current_date = (1444\.11\.11|1492\.1\.2|1579\.2\.23|1618\.5\.23|1701\.9\.1|1776\.7\.4|1792\.4\.20|1821\.3\.25)\s*$','',t)
@@ -441,6 +446,13 @@ tc_austrian_finance = {
 tc_british_finance = {
     game_data = { category = country }
     tax_income_efficiency = 0.32
+}
+tc_qing_finance = {
+    game_data = { category = country }
+    tax_income_efficiency = -0.75
+    global_production_efficiency = -0.12
+    global_raw_material_output = -0.12
+    global_max_control = -0.06
 }
 tc_prefecture = {
     game_data = { category = location }
@@ -504,6 +516,10 @@ for k in targets:
 put('in_game/common/scripted_effects/tc_economy.txt','''
 tc_setup_economy = {
     if = {
+        limit = { tag = QNG NOT = { has_country_modifier = tc_qing_finance } }
+        add_country_modifier = { modifier = tc_qing_finance years = -1 mode = add_and_extend }
+    }
+    if = {
         limit = { NOT = { has_variable = tc_fiscal_03 } }
         set_variable = tc_fiscal_03
         if = {
@@ -562,15 +578,15 @@ tc_economy = {
         limit = { has_global_variable = tc_ready has_country_modifier = tc_logistics }
         # Migrate 0.1 campaigns only once. Never rerun fleet or treasury setup.
         if = {
-            limit = { NOT = { has_variable = tc_fiscal_03 } }
+            limit = { OR = { NOT = { has_variable = tc_fiscal_03 } AND = { tag = QNG NOT = { has_country_modifier = tc_qing_finance } } } }
             tc_setup_economy = yes
         }
         if = {
-            limit = { NOT = { tag = FRA } monthly_balance < 0 has_country_modifier = tc_budget NOT = { has_country_modifier = tc_excise } }
+            limit = { NOT = { tag = FRA } NOT = { tag = QNG } monthly_balance < 0 has_country_modifier = tc_budget NOT = { has_country_modifier = tc_excise } }
             add_country_modifier = { modifier = tc_excise months = 3 mode = add_and_extend }
         }
         if = {
-            limit = { NOT = { tag = FRA } monthly_balance < 0 NOT = { has_country_modifier = tc_budget } }
+            limit = { NOT = { tag = FRA } NOT = { tag = QNG } monthly_balance < 0 NOT = { has_country_modifier = tc_budget } }
             add_country_modifier = { modifier = tc_budget months = 6 mode = add_and_extend }
         }
         if = {

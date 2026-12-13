@@ -80,4 +80,29 @@ for l,need in work.items():
 for row in csv.DictReader((out.parents[1]/'balance.csv').open(encoding='utf8')):
     assert totals[row['Country']]==int(row['New_industrial_levels'])
 print('Industrial levels:',sum(totals.values()),'towns:',len(work),'jobs:',sum(work.values()))
+assert 'end_date = 1850.12.31' in read(out/'main_menu/common/bookmarks/coalition.txt')
+assert 'END_DATE = "1850.12.31"' in read(out/'loading_screen/common/defines/zz_tc1805.txt')
+institutions=set(re.findall(r'(\w+) = \{ active = yes birth_place',read(setup/'02_core.txt')))
+assert len(institutions)==16
+coverage={l:set(re.findall(r'(\w+) = yes',body)) for l,body in re.findall(r'(?m)^\t(\w+) = \{([^}]*)\}',read(setup/'08_institutions.txt'))}
+geo=read(game/'in_game/map_data/definitions.txt')
+owned={l for ls in re.findall(r'own_control_\w+ = \{([^}]*)\}',read(setup/'10_countries.txt')) for l in ls.split()}
+for continent,limit in [('europe',16),('america',16),('asia',8),('africa',2)]:
+    section=re.search('(?ms)^'+continent+r' = \{(.*?)^\}',geo)[1]
+    land=owned & {l for group in re.findall(r'\{([^{}]*)\}',section) for l in group.split()}
+    assert len(land)>1000
+    for l in land:
+        found=coverage.get(l,set())
+        assert found<=institutions and len(found)<=limit,l
+        if limit==16:assert found==institutions,l
+assert coverage['tereshka']==institutions and 'industrialization' not in coverage['dadu']
+region=read(out/'in_game/common/scripted_effects/tc_regions.txt')
+start=read(out/'in_game/common/on_action/nsd_start_dates.txt')
+check(re.findall(r'(tc_asia_\w+|tc_africa_basic) = yes',start),re.findall(r'(?m)^(\w+) = \{',region))
+check(re.findall(r'advance_type:(\w+)',region),definitions('advances'))
+assert region.split('\n}')[0].count('research_advance')==14
+assert 'c:QNG ?= { tc_asia_east_asia = yes' in start
+assert 'c:ETH ?= { tc_africa_basic = yes }' in start
+assert 'tag = QNG NOT = { has_country_modifier = tc_qing_finance }' in effects
+assert 'tc_qing_finance = {' in modifiers
 print('Static checks passed. In-game verification still required.')

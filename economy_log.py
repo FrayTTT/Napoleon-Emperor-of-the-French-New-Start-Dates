@@ -21,8 +21,15 @@ def field(k,i):
  if j<0:raise ValueError(k)
  return j+len(key(k))+2
 def report(tag):
+ original=tag
  ref=b'>\r'+struct.pack('<H',names.index(tag))
- i=a.find(key('definition')+b'\1\0'+ref+key('type'))
+ short=b'@\r'+bytes([names.index(tag)]) if names.index(tag)<256 else ref
+ i=a.find(key('definition')+b'\1\0'+short+key('type'))
+ if tag in ('UBV','NAP'):
+  alias={'UBV':'BAV','NAP':'TWS'}[tag]
+  if alias in names:
+   changed=a.find(key('flag')+b'\1\0>\r'+struct.pack('<H',names.index(alias))+key('definition')+b'\1\0'+short)
+   if changed>=0:tag,i=alias,changed
  if i<0:raise ValueError(tag)
  e=field('expense',i)
  exp,end=value(e)
@@ -36,13 +43,17 @@ def report(tag):
   return vals
  incomes=arr('monthly_gold');balances=arr('recent_balance')
  assert incomes[-1]==inc and inc-exp==balances[-1] and len(balances)==3
- return [tag,*[round(x/100000,2) for x in (inc,exp,*balances,value(field('last_months_tax_income',i))[0])]]
+ return [original,tag,*[round(x/100000,2) for x in (inc,exp,*balances,value(field('last_months_tax_income',i))[0])]]
 
 folder=pathlib.Path(__file__).resolve().parent
 rows=[report(r['Country']) for r in csv.DictReader((folder/'balance.csv').open())]
-with (folder/'accounts_1805_12.csv').open('w',encoding='utf-8-sig',newline='') as f:
+with (folder/'comparison_1805_12.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f,delimiter=';',lineterminator='\n')
- w.writerow(['Дата сохранения','Страна','Доход ноября','Расход ноября','Баланс сентября','Баланс октября','Баланс ноября','Налоги ноября'])
- for tag,*nums in rows:
-  w.writerow([date.isoformat(),tag,*[f'{x:.2f}'.replace('.',',') for x in nums]])
+ country='Франция|Россия|Австрия|Венгрия|Пруссия|Великобритания|Испания|Османская империя|Швеция|Дания|Бавария|Вюртемберг|Саксония|Баден|Италия|Нидерланды|Королевство Обеих Сицилий|Португалия|США|Персия|Империя Цин'.split('|')
+ with (folder/'accounts_1805_12.csv').open(encoding='utf-8-sig') as old:
+  baseline={r[1]:(name,float(r[6].replace(',','.'))) for name,r in zip(country,list(csv.reader(old,delimiter=';'))[1:],strict=True)}
+ w.writerow(['Дата сохранения','Страна','Тег','Доход ноября','Расход ноября','Баланс сентября','Баланс октября','Баланс ноября','Налоги ноября','Ноябрь в 0.2.0','Изменение баланса'])
+ for original,tag,*nums in sorted(rows,key=lambda r:-r[6]):
+  name,prev=baseline[original]
+  w.writerow([date.isoformat(),name,tag,*[f'{x:.2f}'.replace('.',',') for x in (*nums,prev,nums[4]-prev)]])
 print(date,len(rows),'countries verified')
