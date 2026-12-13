@@ -42,11 +42,26 @@ for script in [effects,action,modifiers]:
     assert depth==0
 assert 'NOT = { has_variable = tc_economy_initialized }' in effects
 assert effects.count('set_variable = tc_economy_initialized')==1
-assert effects.count('change_max_raw_material_workers = 1')==effects.count('is_full_expanded_rgo = no')==5
+assert effects.count('change_max_raw_material_workers = 1')==effects.count('is_full_expanded_rgo = no')==10
+steps=[tuple(map(int,m)) for m in re.findall(r'population >= (\d+) rgo_level < (\d+)',effects)]
+for pop,goal in [(0,0),(1,1),(8,2),(20,4),(40,8),(80,10)]:
+    for level in range(12):
+        for cap in range(level,12):
+            current=level
+            for minimum,target in steps:
+                if pop>=minimum and current<target and current<cap:current+=1
+            assert current==max(level,min(goal,cap))
 assert 'tc_setup_economy = yes' in action.split('monthly_country_pulse =')[1]
 assert 'add_gold' not in effects
 buildings=read(setup/'07_cities_and_buildings.txt')
 towns=set(re.findall(r'(\w+) = \{ rank = ',buildings))
+template=read(out/'in_game/common/town_setups/tc1805.txt')
+updated=dict(re.findall(r'(?ms)^tc1805_(\w+) = \{(.*?)^\}',template))
+assert set(updated)==set(re.findall(r'town_setup = tc1805_(\w+)',buildings))
+assert all('grand_marketplace = ' in body for body in updated.values())
+assert 'grand_marketplace = 4' in updated['paris']
+check(re.findall(r'(?m)^\t(\w+) = ',template),definitions('building_types'))
+print('Modern markets:',len(updated))
 factories=re.findall(r'(\w+_(?:mill|factory)) = \{ tag = (\w+) level = (\d+) location = (\w+) \}',buildings)
 check([t for t,*_ in factories],definitions('building_types'))
 work=collections.Counter()

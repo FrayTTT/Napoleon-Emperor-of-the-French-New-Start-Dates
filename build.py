@@ -14,7 +14,7 @@ assert meta['id']=='eu5_new_start_dates' and meta['version']=='1.2.0'
 if out.exists():
     assert not out.is_symlink() and json.loads(read(out/'.metadata/metadata.json'))['id']=='coalition1805'
     shutil.rmtree(out)
-put('.metadata/metadata.json',json.dumps(dict(name='1805 | The Third Coalition',id='coalition1805',version='0.2.0',supported_game_version='1.4.*',short_description='1 September 1805. Local alpha based on New Start Dates 1.2.0.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
+put('.metadata/metadata.json',json.dumps(dict(name='1805 | The Third Coalition',id='coalition1805',version='0.3.0',supported_game_version='1.4.*',short_description='1 September 1805. Local alpha based on New Start Dates 1.2.0.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
 date='1805.9.1'
 folder='main_menu/setup/1805/'
 old=src/'main_menu/setup/1807'
@@ -244,6 +244,8 @@ centres={l for l in centres if l in europe and owner.get(l) in targets and l in 
 for l in sorted((ports|centres)-urban):
     cities=add(cities,'\t'+l+' = { rank = town }')
 urban.update(ports|centres)
+from towns import modernize
+cities,build,inherited=modernize(maps.parent/'common',cities,build,owner,urban,europe,targets,pop,pops,put)
 levels={};jobs=collections.Counter();new=[]
 for k,n in targets.items():
     allowed={primary[k]}
@@ -301,6 +303,11 @@ for k in targets:
         if units>12:kinds.extend(['textile_mill','iron_mill','steel_mill','paper_mill','furniture_mill'])
         kinds=list(dict.fromkeys(kinds))
         counts=collections.Counter(kinds[i%len(kinds)] for i in range(units))
+        # Merge overlapping industries once. Limit extra jobs to the local pool.
+        for kind,n in inherited[l].items():
+            counts[kind]+=min(max(0,n-counts[kind]),available//250-sum(counts.values()),max(0,5+int(size*.25)-counts[kind]))
+        counts=+counts
+        units=sum(counts.values())
         for kind,n in counts.items():
             assert n<=5+int(size*.25)
             new.append((kind,k,n,l))
@@ -333,6 +340,9 @@ sc='\n'.join(inner(sc,m.start()) for m in re.finditer(r'(?m)^(\w+)_1807_scenario
 put('main_menu/common/scenarios/coalition.txt',sc)
 label('bookmark_1805_name','Третья коалиция','The Third Coalition')
 label('bookmark_1805_desc','1 сентября 1805 года. Великая армия уходит от Ла-Манша к Рейну. Австрия готовит вторжение в Баварию, а русские войска ещё далеко. В Кадисе стоят корабли Вильнёва.','1 September 1805. The Grande Armée leaves the Channel for the Rhine. Austrian troops prepare to enter Bavaria while Russian reinforcements are still far away. Villeneuve lies at Cádiz.')
+label('tc_french_finance','Управление прямых налогов','Directorate of Direct Taxes')
+label('tc_austrian_finance','Придворная палата','Court Treasury')
+label('tc_british_finance','Налог на доходы','Income Tax')
 label('tc_logistics','Военное снабжение 1805 года','Military supply 1805')
 label('tc_budget','Сокращение военных расходов','Military economies')
 label('tc_levy','Дополнительный набор','Additional recruitment')
@@ -415,6 +425,23 @@ for p in src.rglob('*'):
             t=re.sub(r'(?m)^[ \t]*current_date = (1444\.11\.11|1492\.1\.2|1579\.2\.23|1618\.5\.23|1701\.9\.1|1776\.7\.4|1792\.4\.20|1821\.3\.25)\s*$','',t)
         put(path,t.replace('1807.7.9',date).replace('1807.8.9','1805.10.1'))
 put('main_menu/common/static_modifiers/coalition.txt','''
+tc_french_finance = {
+    game_data = { category = country }
+    tax_income_efficiency = 1.48
+    army_maintenance_efficiency = 0.20
+    navy_maintenance_efficiency = 0.20
+    global_production_efficiency = 0.10
+    global_sailors_modifier = 0.06
+}
+tc_austrian_finance = {
+    game_data = { category = country }
+    tax_income_efficiency = 0.65
+    army_maintenance_efficiency = 0.15
+}
+tc_british_finance = {
+    game_data = { category = country }
+    tax_income_efficiency = 0.32
+}
 tc_prefecture = {
     game_data = { category = location }
     local_proximity_source = 65
@@ -460,10 +487,13 @@ tc_levy = {
 ''')
 tech='conscription_center unlock_fusiliers unlock_sharpshooters unlock_light_dragoons unlock_cuirassiers unlock_flying_battery grand_shipyard unlock_threedecker unlock_heavy_frigate unlock_merchantman gun_factory firearms_factory textile_mill'.split()
 tech.extend('iron_mill steel_mill paper_mill naval_supplies_mill furniture_mill glass_mill tannery_mill putrefaction_mill'.split())
+tech.extend('grand_marketplace brewery_mill distiller_mill dyes_mill fine_cloth_mill pottery_mill printing_mill weapon_factory winery_manufactory'.split())
 startup=[]
 for k in targets:
     available=tech if k not in ['TUR','IRA','QNG'] else 'conscription_center unlock_musketeers unlock_royal_mortar unlock_gallop_cavalry grand_shipyard'.split()
     advances='\n'.join('if = { limit = { NOT = { has_advance = '+a+'_advance } } research_advance = advance_type:'+a+'_advance }' for a in available)
+    if k in ('SPA','RUS'):
+        advances+='\nif = { limit = { NOT = { has_advance = coal_improvements_absolutism } } research_advance = advance_type:coal_improvements_absolutism }'
     startup.append('c:'+k+' ?= {\n'+advances+'''
     add_country_modifier = { modifier = tc_logistics years = -1 mode = add_and_extend }
     tc_setup_economy = yes
@@ -473,6 +503,18 @@ for k in targets:
 }''')
 put('in_game/common/scripted_effects/tc_economy.txt','''
 tc_setup_economy = {
+    if = {
+        limit = { NOT = { has_variable = tc_fiscal_03 } }
+        set_variable = tc_fiscal_03
+        if = {
+            limit = { tag = FRA }
+            if = { limit = { has_country_modifier = tc_budget } remove_country_modifier = tc_budget }
+            if = { limit = { has_country_modifier = tc_excise } remove_country_modifier = tc_excise }
+        }
+        if = { limit = { tag = FRA } add_country_modifier = { modifier = tc_french_finance years = -1 mode = add_and_extend } }
+        if = { limit = { tag = HAB } add_country_modifier = { modifier = tc_austrian_finance years = -1 mode = add_and_extend } }
+        if = { limit = { tag = GBR } add_country_modifier = { modifier = tc_british_finance years = -1 mode = add_and_extend } }
+    }
     if = {
         limit = { NOT = { has_variable = tc_economy_initialized } }
         set_variable = tc_economy_initialized
@@ -492,26 +534,11 @@ tc_setup_economy = {
                     change_control = 0.18
                 }
             }
+''' + '\n'.join('''
             if = {
-                limit = { population >= 1 rgo_level < 1 is_full_expanded_rgo = no }
+                limit = { population >= %d rgo_level < %d is_full_expanded_rgo = no }
                 change_max_raw_material_workers = 1
-            }
-            if = {
-                limit = { population >= 8 rgo_level < 2 is_full_expanded_rgo = no }
-                change_max_raw_material_workers = 1
-            }
-            if = {
-                limit = { population >= 20 rgo_level < 3 is_full_expanded_rgo = no }
-                change_max_raw_material_workers = 1
-            }
-            if = {
-                limit = { population >= 40 rgo_level < 4 is_full_expanded_rgo = no }
-                change_max_raw_material_workers = 1
-            }
-            if = {
-                limit = { population >= 80 rgo_level < 5 is_full_expanded_rgo = no }
-                change_max_raw_material_workers = 1
-            }
+            }''' % (threshold, level) for level,threshold in enumerate((1,8,20,20,40,40,40,40,80,80),1)) + '''
         }
     }
 }
@@ -535,15 +562,15 @@ tc_economy = {
         limit = { has_global_variable = tc_ready has_country_modifier = tc_logistics }
         # Migrate 0.1 campaigns only once. Never rerun fleet or treasury setup.
         if = {
-            limit = { NOT = { has_variable = tc_economy_initialized } }
+            limit = { NOT = { has_variable = tc_fiscal_03 } }
             tc_setup_economy = yes
         }
         if = {
-            limit = { monthly_balance < 0 has_country_modifier = tc_budget NOT = { has_country_modifier = tc_excise } }
+            limit = { NOT = { tag = FRA } monthly_balance < 0 has_country_modifier = tc_budget NOT = { has_country_modifier = tc_excise } }
             add_country_modifier = { modifier = tc_excise months = 3 mode = add_and_extend }
         }
         if = {
-            limit = { monthly_balance < 0 NOT = { has_country_modifier = tc_budget } }
+            limit = { NOT = { tag = FRA } monthly_balance < 0 NOT = { has_country_modifier = tc_budget } }
             add_country_modifier = { modifier = tc_budget months = 6 mode = add_and_extend }
         }
         if = {
@@ -571,5 +598,5 @@ print('People:',roles,'armies:',len(armies),'leaders:',len(leaders),'ports:',len
 report=['Country,Nominal_thousands,Planned_ships,Recruitment_levels,New_industrial_levels']
 for k in targets:
     report.append(f'{k},{strength[k]:.1f},{naval[k]},{sum(v for l,v in levels.items() if owner[l]==k)},{industry[k]}')
-(root/'balance.csv').write_text('\n'.join(report)+'\n',encoding='utf-8')
+(root/'balance.csv').write_text('\n'.join(report)+'\n',encoding='utf-8',newline='\n')
 print('\n'.join(report))
