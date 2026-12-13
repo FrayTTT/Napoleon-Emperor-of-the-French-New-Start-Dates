@@ -1,4 +1,4 @@
-"""Read the three completed monthly accounts of a December 1805 EU5 1.4 binary save."""
+"""Read completed monthly accounts of a November or December 1805 EU5 1.4 save."""
 import sys,csv,datetime
 import os,pathlib,zipfile,struct,re
 z=zipfile.ZipFile(sys.argv[1])
@@ -10,7 +10,7 @@ def key(k):
  j=names.index(k);return (b'\x5a\r'+bytes([j])) if j<256 else struct.pack('<HH',0xd5b,j)
 days=int.from_bytes(a[12:16],'little')//24
 date=datetime.date(days//365-5000,1,1)+datetime.timedelta(days=days%365)
-assert date.year==1805 and date.month==12 and 'tc_ready' in names,date
+assert date.year==1805 and date.month in (11,12) and 'tc_ready' in names,date
 def value(i):
  t=int.from_bytes(a[i:i+2],'little')-0xd47
  assert 0<=t<14,t
@@ -42,11 +42,22 @@ def report(tag):
    x,q=value(q);vals.append(x)
   return vals
  incomes=arr('monthly_gold');balances=arr('recent_balance')
- assert incomes[-1]==inc and inc-exp==balances[-1] and len(balances)==3
+ assert incomes[-1]==inc and inc-exp==balances[-1] and len(balances)==date.month-9
  return [original,tag,*[round(x/100000,2) for x in (inc,exp,*balances,value(field('last_months_tax_income',i))[0])]]
 
 folder=pathlib.Path(__file__).resolve().parent
 rows=[report(r['Country']) for r in csv.DictReader((folder/'balance.csv').open())]
+if date.month==11:
+ with (folder/'comparison_1805_12.csv').open(encoding='utf-8-sig') as f:
+  old={r['Тег']:(r['Страна'],float(r['Баланс октября'].replace(',','.'))) for r in csv.DictReader(f,delimiter=';')}
+ with (folder/'accounts_040_october.csv').open('w',encoding='utf-8-sig',newline='') as f:
+  w=csv.writer(f,delimiter=';',lineterminator='\n')
+  w.writerow(['Дата сохранения','Страна','Тег','Доход октября','Расход октября','Налоги октября','Баланс сентября','Баланс октября','Октябрь в 0.3.0','Изменение баланса'])
+  for original,tag,inc,exp,sep,october,tax in sorted(rows,key=lambda r:-r[5]):
+   name,prev=old[tag]
+   w.writerow([date.isoformat(),name,tag,*[f'{x:.2f}'.replace('.',',') for x in (inc,exp,tax,sep,october,prev,october-prev)]])
+ print(date,len(rows),'countries verified')
+ sys.exit(0)
 with (folder/'comparison_1805_12.csv').open('w',encoding='utf-8-sig',newline='') as f:
  w=csv.writer(f,delimiter=';',lineterminator='\n')
  country='Франция|Россия|Австрия|Венгрия|Пруссия|Великобритания|Испания|Османская империя|Швеция|Дания|Бавария|Вюртемберг|Саксония|Баден|Италия|Нидерланды|Королевство Обеих Сицилий|Португалия|США|Персия|Империя Цин'.split('|')

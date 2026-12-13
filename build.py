@@ -14,7 +14,7 @@ assert meta['id']=='eu5_new_start_dates' and meta['version']=='1.2.0'
 if out.exists():
     assert not out.is_symlink() and json.loads(read(out/'.metadata/metadata.json'))['id']=='coalition1805'
     shutil.rmtree(out)
-put('.metadata/metadata.json',json.dumps(dict(name='1805 | The Third Coalition',id='coalition1805',version='0.4.0',supported_game_version='1.4.*',short_description='1 September 1805. Local alpha based on New Start Dates 1.2.0.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
+put('.metadata/metadata.json',json.dumps(dict(name='1805 | The Third Coalition',id='coalition1805',version='0.5.0',supported_game_version='1.4.*',short_description='1 September 1805. Local alpha based on New Start Dates 1.2.0.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
 date='1805.9.1'
 folder='main_menu/setup/1805/'
 old=src/'main_menu/setup/1807'
@@ -262,7 +262,9 @@ for k,n in targets.items():
         levels[l]=count
         jobs[l]+=count
         n-=count
-        new.append(('conscription_center',k,count,l))
+        kind='conscription_center'
+        if k=='QNG':kind='barracks' if l in urban else 'training_fields'
+        new.append((kind,k,count,l))
 for l in sorted(ports):
     new.append(('grand_shipyard',owner[l],1,l))
     jobs[l]+=4
@@ -335,7 +337,7 @@ data['07']=cities+'\nbuilding_manager = '+add(build,'\n'.join('\t%s = { tag = %s
 for a,b in [('base = -2','base = 2'),('city = 5','city = 10'),('town = 2','town = 5'),('road = 2','road = 3')]:data['14']=data['14'].replace('\t'+a+'\n','\t'+b+'\n')
 
 from institutions import prepare
-apply_regions=prepare(data,geography,inner,urban,pops,owner,src,put,read)
+apply_regions=prepare(data,geography,inner,urban,pops,owner,src,put,read,maps.parents[1])
 put('loading_screen/common/defines/zz_tc1805.txt','NGame = {\n    END_DATE = "1850.12.31"\n}\n')
 put('main_menu/common/bookmarks/coalition.txt','bookmark_1805 = { start_date = 1805.9.1 end_date = 1850.12.31 setup_folder = "setup/1805" }\n')
 sc=read(src/'main_menu/common/scenarios/nsd_scenarios.txt')
@@ -503,6 +505,8 @@ tech.extend('grand_marketplace brewery_mill distiller_mill dyes_mill fine_cloth_
 startup=[]
 for k in targets:
     available=tech if k not in ['TUR','IRA','QNG'] else 'conscription_center unlock_musketeers unlock_royal_mortar unlock_gallop_cavalry grand_shipyard'.split()
+    if k=='QNG':
+        available='barracks training_fields unlock_musketeers unlock_royal_mortar unlock_gallop_cavalry'.split()
     advances='\n'.join('if = { limit = { NOT = { has_advance = '+a+'_advance } } research_advance = advance_type:'+a+'_advance }' for a in available)
     if k in ('SPA','RUS'):
         advances+='\nif = { limit = { NOT = { has_advance = coal_improvements_absolutism } } research_advance = advance_type:coal_improvements_absolutism }'

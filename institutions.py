@@ -2,37 +2,44 @@
 from collections import Counter
 import re
 
-def prepare(data,geography,inner,urban,pops,owner,src,put,read):
+def prepare(data,geography,inner,urban,pops,owner,src,put,read,game):
     geography=re.sub(r'#[^\n]*','',geography)
     region={}
     for part in ('europe','america','asia','africa'):
         body=inner(geography,re.search('(?m)^'+part+r' = \{',geography).start())
         for group in re.findall(r'\{([^{}]+)\}',body):
             for loc in group.split():region[loc]=part
-    all_inst=re.findall(r'(\w+) = \{ active = yes birth_place = \w+',data['02'])
-    assert len(all_inst)==16
+    for sub in ('middle_east','north_africa'):
+        body=inner(geography,re.search(r'(?m)^\t'+sub+r' = \{',geography).start())
+        for group in re.findall(r'\{([^{}]+)\}',body):
+            for loc in group.split():
+                if loc in region:region[loc]=sub
+    # Read the institution list from the game, not from the incomplete NSD
+    # activation list. Preserve original birthplaces when present.
+    by_age={}
+    for p in (game/'in_game/common/institution').glob('age_*_institutions.txt'):
+        age=int(p.name.split('_')[1])
+        text=read(p)
+        by_age[age]=re.findall(r'(?m)^(\w+)\s*=\s*\{',text)
+        for name in by_age[age]:
+            if re.search(r'\b'+name+r' = \{ active = yes',data['02']):continue
+            definition=inner(text,re.search(r'(?m)^'+name+r'\s*=',text).start())
+            birth=re.search(r'(?m)^\s*location\s*=\s*(\w+)',definition)[1]
+            data['02']=data['02'].replace('institutions = {','institutions = {\n\t\t'+name+' = { active = yes birth_place = '+birth+' }',1)
+    all_inst=[k for n in range(1,7) for k in by_age[n]]
+    assert len(set(all_inst))==18 and all(len(row)==3 for row in by_age.values())
     old={l:re.findall(r'(\w+)\s*=\s*yes',t) for l,t in re.findall(r'(?m)^\t(\w+) = \{([^}]*)\}',data['08'])}
     result=[]
     stats=Counter()
     for l in sorted(set(old)|set(pops)|set(owner)):
         area=region.get(l)
         inst=old.get(l,[])
-        if area in ('europe','america'):
+        if area in ('europe','america','middle_east','north_africa') or owner.get(l)=='TUR':
             inst=all_inst
         elif area=='asia':
-            # Keep thin coverage outside cities. No new institutions in
-            # previously uncovered rural settlements.
-            inst=[k for k in ('legalism','meritocracy','feudalism') if k in inst][:2]
-            if l in urban:
-                inst=['feudalism','legalism']
-                if owner.get(l) in ('QNG','TKG','KOR') or l=='dadu':inst+=['meritocracy']
-                inst+=['printing_press','global_trade']
-                if owner.get(l)!='QNG':inst+=['banking','professional_armies']
-                if l in ('dadu','kyoto','guangzhou','nanjing','hangzhou','hanyang','agra','delhi','isfahan','tabriz','baghdad'):
-                    inst+=['manufactories']
+            inst=all_inst[:12]
         elif area=='africa':
-            inst=['feudalism'] if 'feudalism' in inst and l in owner else []
-            if l in urban:inst=['feudalism','legalism']
+            inst=all_inst[:9]
         if area and l in owner:stats[area,len(inst)]+=1
         if inst:result.append('\t'+l+' = { '+' '.join(k+' = yes' for k in inst)+' }')
     print('Institutions in owned locations:',sorted(stats.items()))
@@ -44,6 +51,7 @@ def prepare(data,geography,inner,urban,pops,owner,src,put,read):
         cap=re.search(r'\bcapital = (\w+)',t)
         if cap:profiles[m[1]]=region.get(cap[1])
     assert profiles['QNG']=='asia' and profiles['ETH']=='africa'
+    assert profiles['MOR']=='north_africa' and profiles['IRA']=='middle_east'
     # Some countries inherit their initial research rank via nested setup files.
     cache={}
     def template(m):
@@ -78,6 +86,9 @@ def prepare(data,geography,inner,urban,pops,owner,src,put,read):
     assert all(ages[k]==1 for k in early)
     def pack(key,values):
         return key+' = {\n'+''.join('\tresearch_advance = advance_type:'+k+'\n' for k in values)+'}\n'
+    # Grant the root advances for embraced institutions without automatically
+    # researching every dependent advance in the first three ages.
+    early.extend(k+'_advance' for k in all_inst[:9])
     blocks=[pack('tc_africa_basic',early)]
     for sphere,values in packs.items():
         subset=[k for k in values if ages[k]<=4]
@@ -89,6 +100,8 @@ def prepare(data,geography,inner,urban,pops,owner,src,put,read):
         def choose(m):
             tag,body,sphere=m.groups()
             area=profiles.get(tag)
+            if tag=='TUR' or area in ('north_africa','middle_east'):
+                return m[0].replace('sphere_'+sphere+' = yes','sphere_middle_east = yes')
             if area is None:
                 if sphere in ('west_africa','east_africa'):area='africa'
                 elif sphere in ('east_asia','inner_asia','southeast_asia','india','middle_east'):area='asia'

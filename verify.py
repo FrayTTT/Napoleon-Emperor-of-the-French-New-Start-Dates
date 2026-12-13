@@ -83,24 +83,44 @@ print('Industrial levels:',sum(totals.values()),'towns:',len(work),'jobs:',sum(w
 assert 'end_date = 1850.12.31' in read(out/'main_menu/common/bookmarks/coalition.txt')
 assert 'END_DATE = "1850.12.31"' in read(out/'loading_screen/common/defines/zz_tc1805.txt')
 institutions=set(re.findall(r'(\w+) = \{ active = yes birth_place',read(setup/'02_core.txt')))
-assert len(institutions)==16
+ages={}
+for p in (game/'in_game/common/institution').glob('age_*_institutions.txt'):
+    ages.update({k:int(p.name[4]) for k in re.findall(r'(?m)^(\w+)\s*=\s*\{',read(p))})
+assert len(institutions)==18 and set(ages)==institutions
+assert {'new_world','confessionalism'}<=institutions
 coverage={l:set(re.findall(r'(\w+) = yes',body)) for l,body in re.findall(r'(?m)^\t(\w+) = \{([^}]*)\}',read(setup/'08_institutions.txt'))}
 geo=read(game/'in_game/map_data/definitions.txt')
 owned={l for ls in re.findall(r'own_control_\w+ = \{([^}]*)\}',read(setup/'10_countries.txt')) for l in ls.split()}
-for continent,limit in [('europe',16),('america',16),('asia',8),('africa',2)]:
+world=read(setup/'10_countries.txt')
+tur=re.search(r'(?ms)^\t\tTUR = \{(.*?)^\t\t\}',world)[1]
+exceptions={l for ls in re.findall(r'own_control_\w+ = \{([^}]*)\}',tur) for l in ls.split()}
+for sub in ['middle_east','north_africa']:
+    submap=re.search(r'(?ms)^\t'+sub+r' = \{(.*?)^\t\}',geo)[1]
+    exceptions.update(l for group in re.findall(r'\{([^{}]*)\}',submap) for l in group.split())
+for continent,limit in [('europe',6),('america',6),('asia',4),('africa',3)]:
     section=re.search('(?ms)^'+continent+r' = \{(.*?)^\}',geo)[1]
     land=owned & {l for group in re.findall(r'\{([^{}]*)\}',section) for l in group.split()}
     assert len(land)>1000
     for l in land:
         found=coverage.get(l,set())
-        assert found<=institutions and len(found)<=limit,l
-        if limit==16:assert found==institutions,l
+        expected=institutions if l in exceptions else {k for k,n in ages.items() if n<=limit}
+        assert found==expected,(l,found^expected)
+for town in ['cairo','fez','isfahan','constantinople','sevilla','augsburg','damascus']:
+    assert coverage[town]==institutions,town
 assert coverage['tereshka']==institutions and 'industrialization' not in coverage['dadu']
 region=read(out/'in_game/common/scripted_effects/tc_regions.txt')
 start=read(out/'in_game/common/on_action/nsd_start_dates.txt')
 check(re.findall(r'(tc_asia_\w+|tc_africa_basic) = yes',start),re.findall(r'(?m)^(\w+) = \{',region))
 check(re.findall(r'advance_type:(\w+)',region),definitions('advances'))
-assert region.split('\n}')[0].count('research_advance')==14
+assert region.split('\n}')[0].count('research_advance')==23
+for tag in ('MOR','TUN','TUR','IRA','TRP','ALG'):
+    assert re.search(r'c:'+tag+r' \?= \{\s*nsd_advances_1807_sphere_middle_east = yes',start),tag
+qing=action.split('c:QNG ?= {')[1].split('\n}')[0]
+asia=region.split('tc_asia_east_asia = {')[1].split('\n}')[0]
+for tech in ('conscription_center_advance','napoleonic_warfare','unlock_fusiliers_advance','levee_en_masse_advance'):
+    assert tech not in qing+asia,tech
+assert 'conscription_center = { tag = QNG' not in buildings
+assert sum(map(int,re.findall(r'\b(?:barracks|training_fields) = \{ tag = QNG level = (\d+)',buildings)))==160
 assert 'c:QNG ?= { tc_asia_east_asia = yes' in start
 assert 'c:ETH ?= { tc_africa_basic = yes }' in start
 assert 'tag = QNG NOT = { has_country_modifier = tc_qing_finance }' in effects
