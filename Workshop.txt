@@ -1,0 +1,28 @@
+[h1]1 September 1805 • The Third Coalition[/h1]
+The Grande Armée is leaving the Channel coast. Austria is preparing to move into Bavaria, Russian reinforcements are still on the march, and Britain commands the seas. Can you bring the coalition together in time?
+
+[b]Campaign from 1805 to 1850 • EU5 1.4 • English and Russian scenario text[/b]
+[list]
+[*]A new bookmark with revised borders, alliances and starting positions in Europe.
+[*]Napoleon’s marshals, admirals, ministers and royal families. 55 commanders start with army assignments.
+[*]Reworked forces and supply for 21 countries, upgraded urban buildings, industrial production and regional institutions.
+[*]National budgets shaped by taxation, control and military upkeep. A long war can still put your treasury in the red.
+[/list]
+[b]How to play[/b]
+Enable this mod on its own in a new playset. Start a new game and choose 1805. Disable New Start Dates and other scenario overhauls. No separate subscription is needed.
+
+This is a work in progress. Smaller states, overseas territories and character rosters are approximate. The extended timeline uses the existing technology tree. For bug reports please include the country, in-game date, EU5 version and other active mods.
+
+[h1]1 сентября 1805 года • Третья коалиция[/h1]
+Великая армия уходит от Ла-Манша к Рейну. Австрия готовится вступить в Баварию, русские войска ещё в пути, а Британия господствует на море. Успеют ли союзники соединиться?
+
+Кампания продлена до конца 1850 года. Переработаны европейские границы и союзы, армии и флоты, налоги, промышленность, городские здания и распространение институтов. В игре появились маршалы Наполеона, адмиралы, министры и семьи правителей. 55 командиров уже получили армии.
+
+[b]Запуск[/b]
+Включите мод в отдельном наборе и выберите 1805 год в новой игре. Отключите New Start Dates и другие моды на стартовые даты. Дополнительная подписка не требуется.
+
+Малые страны и заморские земли местами упрощены, списки персонажей ещё пополняются. До 1850 года используется существующее дерево технологий. Если встретите ошибку, напишите страну, дату, версию игры и список активных модов.
+
+[h2]Credits / Благодарности[/h2]
+Based on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3843467468]New Start Dates [1.4][/url] by kronprins bubber IV, used with permission. Thank you for the world setup, scripts, localization and bookmark artwork.
+AI-generated cover. Screenshots captured in EU5.

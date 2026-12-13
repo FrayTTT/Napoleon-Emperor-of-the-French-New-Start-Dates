@@ -14,7 +14,8 @@ assert meta['id']=='eu5_new_start_dates' and meta['version']=='1.2.0'
 if out.exists():
     assert not out.is_symlink() and json.loads(read(out/'.metadata/metadata.json'))['id']=='coalition1805'
     shutil.rmtree(out)
-put('.metadata/metadata.json',json.dumps(dict(name='1805 | The Third Coalition',id='coalition1805',version='0.6.0',supported_game_version='1.4.*',short_description='1 September 1805. Local alpha based on New Start Dates 1.2.0.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
+put('.metadata/metadata.json',json.dumps(dict(name='1805 | The Third Coalition',id='coalition1805',version='0.6.1',supported_game_version='1.4.*',short_description='Lead a nation from 1 September 1805 to 1850. Based on New Start Dates by kronprins bubber IV.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
+shutil.copyfile(root/'media/cover.png',out/'.metadata/thumbnail.png')
 date='1805.9.1'
 folder='main_menu/setup/1805/'
 old=src/'main_menu/setup/1807'
@@ -403,6 +404,8 @@ tc1805.1 = {
 }
 ''')
 for lang,strings in loc.items():
+    for k in 'french_finance hab_district gbr_district austrian_finance british_finance qing_finance logistics budget levy prefecture excise'.split():
+        strings['STATIC_MODIFIER_NAME_tc_'+k]=strings['tc_'+k]
     text=read(src/f'main_menu/localization/{lang}/nsd_scenarios_l_{lang}.yml')
     for k,_,_ in cards:strings[k+'_1805_scenario']=re.search(k+r'_1807_scenario: (".*")',text)[1].strip('"')
     put(f'main_menu/localization/{lang}/coalition_l_{lang}.yml','l_'+lang+':\n'+''.join(f' {k}: "{v}"\n' for k,v in strings.items()))
