@@ -1,28 +1,69 @@
-[h1]1 September 1805 • The Third Coalition[/h1]
-The Grande Armée is leaving the Channel coast. Austria is preparing to move into Bavaria, Russian reinforcements are still on the march, and Britain commands the seas. Can you bring the coalition together in time?
+[h1]Napoleon | Emperor of the French [New Start Dates][/h1]
+How did a young officer from Corsica become Emperor of the French? This mod follows Napoleon Bonaparte and the people who shaped his era. Lead France, join the coalition against him or turn the rivalry of the great powers to your advantage.
 
-[b]Campaign from 1805 to 1850 • EU5 1.4 • English and Russian scenario text[/b]
+[b]One start date available • 1 September 1805 • Play through 1850[/b]
+EU5 1.4 • English and Russian scenario text
+
+[h2]1805 • The Third Coalition[/h2]
+Napoleon has turned his back on the English Channel. The Grande Armée is marching east, Austria is preparing to enter Bavaria, and the Russians are still hundreds of miles away.
+
+As France, can you reach the Danube before the allied armies join forces? As Austria, will you advance into Bavaria or wait for reinforcements? As Britain, how long can you keep your fleet at sea and still afford to support your allies?
+
+[h2]What changes in 1805[/h2]
 [list]
-[*]A new bookmark with revised borders, alliances and starting positions in Europe.
-[*]Napoleon’s marshals, admirals, ministers and royal families. 55 commanders start with army assignments.
-[*]Reworked forces and supply for 21 countries, upgraded urban buildings, industrial production and regional institutions.
-[*]National budgets shaped by taxation, control and military upkeep. A long war can still put your treasury in the red.
+[*][b]Europe on the eve of war.[/b] Revised borders, alliances and starting positions reflect the opening of the campaign.
+[*][b]The people behind the campaign.[/b] Meet Napoleon’s marshals, admirals, ministers and ruling families. 55 commanders already lead armies when you take control.
+[*][b]Armies and fleets.[/b] Forces and supply have been reworked for 21 countries, with troop strengths and fleet sizes informed by historical estimates.
+[*][b]An economy built to support those forces.[/b] Building on New Start Dates, the mod upgrades urban markets, industry and resource production. Tax collection and local control help pay for standing armies. Full military upkeep and a prolonged war can still push the treasury into deficit.
+[*][b]Institutions and technology.[/b] Europe, the Americas, the Ottoman Empire, the Middle East and North Africa start with institutions from Ages I–VI. The rest of Asia starts with Ages I–IV and the rest of Africa with Ages I–III. Starting technologies vary by region. Every country can continue researching.
 [/list]
-[b]How to play[/b]
-Enable this mod on its own in a new playset. Start a new game and choose 1805. Disable New Start Dates and other scenario overhauls. No separate subscription is needed.
+[h2]Other chapters under consideration[/h2]
+1792 • Revolutionary France
+1798 • The Egyptian expedition
+1807 • The road to Tilsit
+1812 • The Russian campaign
+1815 • The Hundred Days
 
-This is a work in progress. Smaller states, overseas territories and character rosters are approximate. The extended timeline uses the existing technology tree. For bug reports please include the country, in-game date, EU5 version and other active mods.
+These are ideas for future start dates. [b]Only 1805 is playable in this release.[/b]
 
-[h1]1 сентября 1805 года • Третья коалиция[/h1]
-Великая армия уходит от Ла-Манша к Рейну. Австрия готовится вступить в Баварию, русские войска ещё в пути, а Британия господствует на море. Успеют ли союзники соединиться?
+[h2]How to play[/h2]
+Enable this mod in a separate playset. Disable New Start Dates and other scenario overhauls. Start a new game and choose [b]1805 • The Third Coalition[/b].
 
-Кампания продлена до конца 1850 года. Переработаны европейские границы и союзы, армии и флоты, налоги, промышленность, городские здания и распространение институтов. В игре появились маршалы Наполеона, адмиралы, министры и семьи правителей. 55 командиров уже получили армии.
+Smaller states, overseas territories and character rosters remain approximate. The campaign uses the existing technology tree through 1850. When reporting a problem, please include your country, the in-game date, the EU5 version and any other active mods.
 
-[b]Запуск[/b]
-Включите мод в отдельном наборе и выберите 1805 год в новой игре. Отключите New Start Dates и другие моды на стартовые даты. Дополнительная подписка не требуется.
+[hr][/hr]
+[h1]Наполеон | Император французов[/h1]
+Как молодой офицер с Корсики стал императором французов? Мод посвящён жизни Наполеона Бонапарта и людям, которые вместе с ним решали судьбу Европы. Вы можете возглавить Францию, выступить против неё или воспользоваться соперничеством великих держав в своих интересах.
 
-Малые страны и заморские земли местами упрощены, списки персонажей ещё пополняются. До 1850 года используется существующее дерево технологий. Если встретите ошибку, напишите страну, дату, версию игры и список активных модов.
+[b]Доступен один старт • 1 сентября 1805 года • Игра до конца 1850 года[/b]
+EU5 1.4 • Сценарий на русском и английском языках
+
+[h2]1805 • Третья коалиция[/h2]
+Наполеон отказывается от планов высадки в Англии. Великая армия покидает побережье Ла-Манша и идёт на восток. Австрия готовится вступить в Баварию, а русским войскам до союзников ещё сотни километров.
+
+Играя за Францию, успеете ли вы выйти к Дунаю до соединения союзных армий? А если вы возглавите Австрию, рискнёте ли двинуться в Баварию без подкреплений? И хватит ли британской казне денег одновременно на содержание флота и помощь союзникам?
+
+[h2]Что изменилось в кампании 1805 года[/h2]
+[list]
+[*][b]Европа накануне войны.[/b] Пересмотрены границы, союзы и расположение войск к началу кампании.
+[*][b]Люди эпохи.[/b] В игре появились маршалы Наполеона, адмиралы, министры и семьи правителей. В первый день кампании 55 командиров уже стоят во главе армий.
+[*][b]Армии и флоты.[/b] Для 21 страны переработаны вооружённые силы и снабжение. При расчёте численности войск и количества кораблей мы опирались на исторические оценки.
+[*][b]Экономика наполеоновских войн.[/b] Мы взяли за основу New Start Dates, улучшили городские рынки, расширили производство и добычу ресурсов, чтобы державы могли содержать армии своей эпохи. Доходы зависят от налогов и контроля над территориями. Полное содержание войск и затяжная война по-прежнему могут привести к дефициту.
+[*][b]Институты и технологии.[/b] В Европе, обеих Америках, Османской империи, на Ближнем Востоке и в Северной Африке распространены институты I–VI эпох. В остальной Азии доступны институты I–IV эпох, в остальной Африке — I–III. Стартовые технологии зависят от региона. Все страны могут продолжать исследования.
+[/list]
+[h2]Какие главы мы рассматриваем для будущих версий[/h2]
+1792 • Революционная Франция
+1798 • Египетский поход
+1807 • Путь к Тильзиту
+1812 • Поход в Россию
+1815 • Сто дней
+
+Пока это идеи для будущих стартовых дат. [b]В этой версии можно начать только в 1805 году.[/b]
+
+[h2]Как начать игру[/h2]
+Включите мод в отдельном наборе. Отключите New Start Dates и другие моды на стартовые даты. Начните новую игру и выберите [b]1805 • Третья коалиция[/b].
+
+Малые государства и заморские владения местами упрощены, списки персонажей ещё пополняются. До 1850 года используется существующее дерево технологий. Если встретите ошибку, укажите страну, дату в игре, версию EU5 и другие включённые моды.
 
 [h2]Credits / Благодарности[/h2]
-Based on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3843467468]New Start Dates [1.4][/url] by kronprins bubber IV, used with permission. Thank you for the world setup, scripts, localization and bookmark artwork.
-AI-generated cover. Screenshots captured in EU5.
+Based on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3843467468]New Start Dates [1.4][/url] by kronprins bubber IV, used with permission. Thank you for the world setup.

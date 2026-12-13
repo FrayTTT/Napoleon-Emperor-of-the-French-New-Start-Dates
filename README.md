@@ -1,14 +1,34 @@
-# 1805 | The Third Coalition
+# Napoleon | Emperor of the French [New Start Dates]
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) · EU5 1.4 · v0.6.1 · English / Русский
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) · EU5 1.4 · v0.6.2 · English / Русский
 
-<img src="media/preview.jpg" width="360" alt="1805 | The Third Coalition">
+<img src="media/preview.jpg" width="360" alt="Napoleon | Emperor of the French [New Start Dates]">
 
-Lead a nation from 1 September 1805 to 31 December 1850. France is marching east, Austria is preparing to enter Bavaria and Russian reinforcements are still far away. The scenario revises borders, alliances, armies, fleets and the economy. Choose the 1805 bookmark in a new game.
+How did a young officer from Corsica become Emperor of the French? Lead France, join the coalition against Napoleon or turn the rivalry of the great powers to your advantage.
 
-Subscribe on Steam or extract the **Coalition1805-0.6.1.zip** release into your Documents/Paradox Interactive/Europa Universalis V/mod folder. Enable only one copy. New Start Dates is required only to build from source.
+**The Third Coalition** is the only playable start in this release. On 1 September 1805, the Grande Armée is marching east and Austria is preparing to enter Bavaria. Can the allies join forces in time? Play through 1850 with revised borders, historic commanders, regional institutions and reworked military budgets for 21 countries.
 
-Кампания с 1 сентября 1805 года до 31 декабря 1850 года. Подпишитесь в мастерской или распакуйте архив **Coalition1805-0.6.1.zip** из релиза в папку mod игры в документах. Включите только одну копию. В версии 0.6.1 добавлены обложка и названия 11 модификаторов на двух языках.
+**Installation** — [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) or extract [Napoleon-0.6.2.zip](https://github.com/FrayTTT/Napoleon-Emperor-of-the-French-New-Start-Dates/releases/download/v0.6.2/Napoleon-0.6.2.zip) into Documents/Paradox Interactive/Europa Universalis V/mod. Enable one copy in a separate playset, disable New Start Dates and choose 1805 in a new game. The folder and mod ID retain their original names for compatibility.
+
+## Наполеон | Император французов
+
+Как молодой офицер с Корсики стал императором французов? Возглавьте Францию, выступите против Наполеона или используйте соперничество великих держав в своих интересах.
+
+**Третья коалиция** — единственная доступная кампания. 1 сентября 1805 года Великая армия уходит от Ла-Манша к Рейну. Австрия готовится вступить в Баварию, а русские войска ещё в пути. Успеют ли союзники соединиться? Игра продолжается до конца 1850 года.
+
+В версии 0.6.2 обновлены название, обложка и описание. Игровые данные не изменились. Подпишитесь в мастерской или распакуйте архив **Napoleon-0.6.2.zip** в папку mod игры в документах. Включите только одну копию.
+
+### Possible future campaigns / Идеи для будущих кампаний
+
+These dates are under consideration. Пока эти даты только обсуждаются.
+
+| Year | Campaign | Кампания |
+|---|---|---|
+| 1792 | Revolutionary France | Революционная Франция |
+| 1798 | The Egyptian expedition | Египетский поход |
+| 1807 | The road to Tilsit | Путь к Тильзиту |
+| 1812 | The Russian campaign | Поход в Россию |
+| 1815 | The Hundred Days | Сто дней |
 
 ![Europe, 1 September 1805](media/europe.jpg)
 
@@ -70,7 +90,7 @@ Subscribe on Steam or extract the **Coalition1805-0.6.1.zip** release into your 
 
 ## Запуск
 
-Включите только **1805 | The Third Coalition** в отдельном наборе EU5. Начните новую игру и выберите «Третья коалиция». Сборка не требует загрузки New Start Dates во время игры. Одновременное включение двух модов создаёт конфликты общих файлов.
+Включите только **Napoleon | Emperor of the French [New Start Dates]** в отдельном наборе EU5. Начните новую игру и выберите «Третья коалиция». Сборка не требует загрузки New Start Dates во время игры. Одновременное включение двух модов создаёт конфликты общих файлов.
 
 ## Состав альфы
 

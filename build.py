@@ -14,7 +14,7 @@ assert meta['id']=='eu5_new_start_dates' and meta['version']=='1.2.0'
 if out.exists():
     assert not out.is_symlink() and json.loads(read(out/'.metadata/metadata.json'))['id']=='coalition1805'
     shutil.rmtree(out)
-put('.metadata/metadata.json',json.dumps(dict(name='1805 | The Third Coalition',id='coalition1805',version='0.6.1',supported_game_version='1.4.*',short_description='Lead a nation from 1 September 1805 to 1850. Based on New Start Dates by kronprins bubber IV.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
+put('.metadata/metadata.json',json.dumps(dict(name='Napoleon | Emperor of the French [New Start Dates]',id='coalition1805',version='0.6.2',supported_game_version='1.4.*',short_description='Explore the Napoleonic era. The Third Coalition is playable from September 1805 to 1850.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
 shutil.copyfile(root/'media/cover.png',out/'.metadata/thumbnail.png')
 date='1805.9.1'
 folder='main_menu/setup/1805/'
