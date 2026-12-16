@@ -1,0 +1,317 @@
+# TAG role [culture religion]. C = civilian, no cabinet appointment.
+RUS G
+raevsky 1771.9.25 87 Николай Раевский|Nikolay Raevsky
+ermolov 1777.6.4 85 Алексей Ермолов|Aleksey Yermolov
+tuchkov 1765.4.27 83 Николай Тучков|Nikolay Tuchkov
+uvarov 1769.4.27 78 Фёдор Уваров|Fyodor Uvarov
+kamensky 1776.12.27 85 Николай Каменский|Nikolay Kamensky
+konovnitsyn 1764.10.9 82 Пётр Коновницын|Pyotr Konovnitsyn
+neverovsky 1771.11.1 78 Дмитрий Неверовский|Dmitry Neverovsky
+dorokhov 1762.9.23 79 Иван Дорохов|Ivan Dorokhov
+davydov 1784.7.27 71 Денис Давыдов|Denis Davydov
+kutor 1784.9.10 70 Александр Кутайсов|Alexander Kutaisov
+osterman 1772.1.1 82 Александр Остерман-Толстой|Alexander Ostermann-Tolstoy
+RUS A
+lisyansky 1773.4.12 81 Юрий Лисянский|Yury Lisyansky
+sarychev 1763.11.1 82 Гавриил Сарычев|Gavriil Sarychev
+RUS A prussian lutheran
+krusenstern 1770.11.19 87 Иван Крузенштерн|Adam Johann von Krusenstern
+RUS M
+rumyantsev 1754.4.14 88 Николай Румянцев|Nikolay Rumyantsev
+novosiltsev 1761.1.1 80 Николай Новосильцев|Nikolay Novosiltsev
+stroganov 1774.6.18 79 Павел Строганов|Pavel Stroganov
+mord_mil 1741.9.19 80 Сергей Вязмитинов|Sergey Vyazmitinov
+RUS C
+karamzin 1766.12.12 86 Николай Карамзин|Nikolay Karamzin
+krylov 1769.2.13 79 Иван Крылов|Ivan Krylov
+zhukovsky 1783.2.9 74 Василий Жуковский|Vasily Zhukovsky
+RUS F
+dashkova 1743.3.28 86 Екатерина Дашкова|Yekaterina Dashkova
+SWE G
+dobeln 1758.4.29 84 Георг Карл фон Дёбельн|Georg Carl von Döbeln
+adlercreutz 1757.4.27 82 Карл Юхан Адлеркрейц|Carl Johan Adlercreutz
+sandels 1764.8.31 83 Юхан Август Сандельс|Johan August Sandels
+wachtmeister 1757.5.15 74 Юхан Август Вахтмейстер|Johan August Wachtmeister
+SWE A
+puke 1751.2.20 84 Юхан аф Пуке|Johan af Puke
+crona 1756.10.3 74 Карл Улоф Кронстедт|Carl Olof Cronstedt
+SWE M
+axel_fersen 1755.9.4 82 Аксель фон Ферзен|Axel von Fersen
+engestrom 1751.12.24 80 Ларс фон Энгестрём|Lars von Engeström
+SWE C
+berzelius 1779.8.20 80 Йёнс Якоб Берцелиус|Jöns Jacob Berzelius
+SPA G
+palafox 1775.10.28 79 Хосе де Палафокс|José de Palafox
+romana 1761.10.2 82 Педро Каро-и-Суреда|Pedro Caro y Sureda
+reding 1755.7.5 84 Теодор фон Рединг|Theodor von Reding
+blake 1759.8.19 77 Хоакин Блейк|Joaquín Blake
+SPA A
+galiano 1760.10.8 84 Дионисио Алькала Гальяно|Dionisio Alcalá Galiano
+escano 1752.7.8 86 Антонио де Эсканьо|Antonio de Escaño
+valdes 1767.2.25 80 Каэтано Вальдес|Cayetano Valdés
+SPA M
+saavedra 1746.10.4 79 Франсиско Сааведра|Francisco Saavedra
+floridablanca 1728.10.21 85 Хосе Моньино, граф Флоридабланка|José Moñino, Count of Floridablanca
+SPA C
+goya 1746.3.30 89 Франсиско Гойя|Francisco Goya
+moratin 1760.3.10 81 Леандро Фернандес де Моратин|Leandro Fernández de Moratín
+GBR G
+paget 1768.5.17 82 Генри Пэджет|Henry Paget
+hill 1772.8.11 84 Роланд Хилл|Rowland Hill
+picton 1758.8.24 82 Томас Пиктон|Thomas Picton
+craufurd 1764.5.5 85 Роберт Кроуфорд|Robert Craufurd
+graham 1748.10.19 81 Томас Грэм|Thomas Graham
+GBR A
+hardy 1769.4.5 83 Томас Мастерман Харди|Thomas Masterman Hardy
+cochrane 1775.12.14 88 Томас Кокрейн|Thomas Cochrane
+pellew 1757.4.19 86 Эдвард Пеллью|Edward Pellew
+GBR M
+canning 1770.4.11 86 Джордж Каннинг|George Canning
+grenville 1759.10.25 85 Уильям Гренвиль|William Grenville
+wilberforce 1759.8.24 80 Уильям Уилберфорс|William Wilberforce
+GBR C
+watt 1736.1.19 89 Джеймс Уатт|James Watt
+jenner 1749.5.17 87 Эдвард Дженнер|Edward Jenner
+GBR F
+austen 1775.12.16 81 Джейн Остин|Jane Austen
+HAB G
+radetzky 1766.11.2 86 Йозеф Радецкий|Joseph Radetzky
+bellegarde 1756.8.29 82 Генрих фон Бельгард|Heinrich von Bellegarde
+klenau 1758.4.13 79 Иоганн фон Кленау|Johann von Klenau
+rosenberg 1761.10.18 79 Франц Орсини-Розенберг|Franz Orsini-Rosenberg
+hohenzollern 1757.3.28 82 Фридрих Гогенцоллерн-Хехинген|Friedrich von Hohenzollern-Hechingen
+HAB M
+gentz 1764.5.2 84 Фридрих фон Генц|Friedrich von Gentz
+zichy 1753.11.8 82 Карл Зичи|Karl Zichy
+HAB C
+beethoven 1770.12.16 92 Людвиг ван Бетховен|Ludwig van Beethoven
+haydn 1732.3.31 91 Йозеф Гайдн|Joseph Haydn
+PRU G prussian lutheran
+yorck 1759.9.26 84 Людвиг Йорк|Ludwig Yorck
+bulow 1755.2.16 85 Фридрих фон Бюлов|Friedrich von Bülow
+kleist 1762.4.9 80 Фридрих фон Клейст|Friedrich von Kleist
+clausewitz 1780.7.1 76 Карл фон Клаузевиц|Carl von Clausewitz
+schill 1776.1.6 73 Фердинанд фон Шилль|Ferdinand von Schill
+PRU M
+haugwitz 1752.6.11 74 Кристиан фон Гаугвиц|Christian von Haugwitz
+whumboldt 1767.6.22 86 Вильгельм фон Гумбольдт|Wilhelm von Humboldt
+PRU C
+ahumboldt 1769.9.14 90 Александр фон Гумбольдт|Alexander von Humboldt
+HUN G hungarian catholic
+guilay 1763.11.11 80 Игнац Дьюлаи|Ignác Gyulay
+HUN M hungarian catholic
+szechenyi 1754.4.28 83 Ференц Сеченьи|Ferenc Széchényi
+HUN C hungarian calvinist
+kazinczy 1759.10.27 80 Ференц Казинци|Ferenc Kazinczy
+TUR G
+bayraktar 1755.1.1 82 Алемдар Мустафа-паша|Alemdar Mustafa Pasha
+kavalali 1769.1.1 86 Мухаммед Али-паша|Muhammad Ali Pasha
+TUR M
+halet 1761.1.1 76 Халет-эфенди|Halet Efendi
+galib 1763.1.1 82 Мехмед Саид Галиб|Mehmed Said Galib
+TUR C
+dede 1778.1.9 82 Хаммамизаде Исмаил Деде|Hammamizade İsmail Dede
+DAN A
+bille 1751.8.22 82 Стен Андерсен Билле|Steen Andersen Bille
+DAN G
+ewald 1744.3.20 81 Иоганн Эвальд|Johann Ewald
+DAN M
+schimmelmann 1747.12.4 84 Эрнст Шиммельман|Ernst Schimmelmann
+DAN C
+oersted 1777.8.14 82 Ханс Кристиан Эрстед|Hans Christian Ørsted
+UBV M
+zentner 1752.8.27 82 Георг Фридрих фон Центнер|Georg Friedrich von Zentner
+UBV C
+sene 1771.11.6 80 Алоиз Зенефельдер|Alois Senefelder
+WUR G swabian lutheran
+normann 1774.4.14 75 Карл фон Норман-Эренфельс|Karl von Normann-Ehrenfels
+WUR C swabian lutheran
+cotta 1764.4.27 82 Иоганн Фридрих Котта|Johann Friedrich Cotta
+SAX G saxon lutheran
+thielmann 1765.4.27 82 Иоганн фон Тильман|Johann von Thielmann
+lecocq 1763.2.23 80 Карл фон Лекок|Karl von Le Coq
+SAX C saxon lutheran
+koerner 1756.7.2 80 Кристиан Готфрид Кёрнер|Christian Gottfried Körner
+BDE M swabian lutheran
+reitzenstein 1766.6.29 85 Сигизмунд фон Рейценштейн|Sigismund von Reitzenstein
+BDE C swabian lutheran
+hebel 1760.5.10 80 Иоганн Петер Гебель|Johann Peter Hebel
+ITA G
+fontanelli 1775.11.8 78 Акилле Фонтанелли|Achille Fontanelli
+lechi 1766.12.5 81 Джузеппе Лекки|Giuseppe Lechi
+ITA M
+melzi 1753.3.6 87 Франческо Мельци д’Эриль|Francesco Melzi d’Eril
+prina 1766.7.20 83 Джузеппе Прина|Giuseppe Prina
+ITA C
+volta 1745.2.18 90 Алессандро Вольта|Alessandro Volta
+NED G
+daendels 1762.10.21 83 Херман Виллем Данделс|Herman Willem Daendels
+chasse 1765.3.18 79 Давид Хендрик Шассе|David Hendrik Chassé
+NED A
+kikkert 1762.9.22 76 Альберт Киккерт|Albert Kikkert
+NED M
+gogel 1765.12.10 85 Исаак Гогел|Isaac Gogel
+NAP M neapolitan catholic
+circello 1735.10.25 77 Томмазо ди Сомма, маркиз ди Чирчелло|Tommaso di Somma, Marquis of Circello
+NAP C neapolitan catholic
+paisiello 1740.5.9 83 Джованни Паизиелло|Giovanni Paisiello
+POR G
+travassos 1757.1.27 78 Гомеш Фрейре де Андраде|Gomes Freire de Andrade
+silveira 1763.9.1 81 Франсишку да Силвейра|Francisco da Silveira
+POR A
+nisa 1755.4.27 82 Домингуш Шавьер де Лима|Domingos Xavier de Lima
+POR M
+coutinho 1755.8.4 85 Родригу де Соуза Коутинью|Rodrigo de Sousa Coutinho
+USA G
+jackson 1767.3.15 79 Эндрю Джексон|Andrew Jackson
+harrison 1773.2.9 76 Уильям Генри Гаррисон|William Henry Harrison
+USA A
+bainbridge 1774.5.7 80 Уильям Бейнбридж|William Bainbridge
+USA M
+monroe 1758.4.28 84 Джеймс Монро|James Monroe
+jqadams 1767.7.11 85 Джон Куинси Адамс|John Quincy Adams
+marshall 1755.9.24 86 Джон Маршалл|John Marshall
+USA C
+lewis 1774.8.18 79 Мериуэзер Льюис|Meriwether Lewis
+clark 1770.8.1 79 Уильям Кларк|William Clark
+IRA G
+abbasmirza 1789.8.26 76 Аббас-Мирза|Abbas Mirza
+dowlatshah 1789.1.5 74 Мохаммад-Али Мирза Доулатшах|Mohammad Ali Mirza Dowlatshah
+IRA M
+bozorg 1754.1.1 83 Мирза Иса Каэм-Макам|Mirza Isa Qaem Maqam
+QNG G yan_culture sanjiao
+yele 1760.1.1 83 Ян Юйчунь|Yang Yuchun
+yangfang 1770.1.1 77 Ян Фан|Yang Fang
+QNG A yan_culture sanjiao
+lijun 1750.1.1 82 Ли Чанъгэн|Li Changgeng
+QNG M yan_culture sanjiao
+ruan 1764.2.21 87 Жуань Юань|Ruan Yuan
+FRA M
+chaptal 1756.6.5 85 Жан-Антуан Шапталь|Jean-Antoine Chaptal
+FRA C
+laplace 1749.3.23 92 Пьер-Симон Лаплас|Pierre-Simon Laplace
+david 1748.8.30 87 Жак-Луи Давид|Jacques-Louis David
+THU M saxon lutheran
+goethe 1749.8.28 90 Иоганн Вольфганг Гёте|Johann Wolfgang Goethe
+THU C saxon lutheran
+wieland 1733.9.5 84 Кристоф Мартин Виланд|Christoph Martin Wieland
+PAP M median catholic
+consalvi 1757.6.8 89 Эрколе Консальви|Ercole Consalvi
+PAP C venetian catholic
+canova 1757.11.1 90 Антонио Канова|Antonio Canova
+TUS C tuscan catholic
+fossombroni 1754.9.15 81 Витторио Фоссомброни|Vittorio Fossombroni
+LUC F french catholic
+elisa 1777.1.3 84 Элиза Бонапарт|Elisa Bonaparte
+LUC R french catholic
+felice 1762.5.18 72 Феликс Бачокки|Felice Baciocchi
+BRU G eastphalian lutheran
+blackduke 1771.10.9 81 Фридрих Вильгельм Брауншвейгский|Frederick William of Brunswick
+HAN G angrian lutheran
+alten 1764.10.21 83 Карл фон Альтен|Carl von Alten
+HES C rhine_franconian calvinist
+jacobgrimm 1785.1.4 74 Якоб Гримм|Jacob Grimm
+wilhelmgrimm 1786.2.24 72 Вильгельм Гримм|Wilhelm Grimm
+HAM M lower_saxon lutheran
+voght 1752.11.17 82 Каспар Фогт|Caspar Voght
+HAM C lower_saxon lutheran
+runge 1777.7.23 79 Филипп Отто Рунге|Philipp Otto Runge
+LUB M holsatian lutheran
+rodda 1746.5.18 78 Маттеус Родде|Matthäus Rodde
+BRM M lower_saxon calvinist
+smidt 1773.11.5 81 Иоганн Смидт|Johann Smidt
+SWI M high_alemannic calvinist
+watty 1760.1.3 82 Никлаус Рудольф фон Ваттенвиль|Niklaus Rudolf von Wattenwyl
+ZUR C high_alemannic calvinist
+pestalozzi 1746.1.12 87 Иоганн Генрих Песталоцци|Johann Heinrich Pestalozzi
+BAS C high_alemannic calvinist
+hebe 1752.8.20 78 Петер Окс|Peter Ochs
+CRO G croatian catholic
+vukass 1755.7.8 81 Филип Вукасович|Filip Vukasović
+RAG M croatian catholic
+bassegli 1756.11.10 78 Томо Базилич|Tomo Basiljević
+SAV M arpitan catholic
+maistre 1753.4.1 84 Жозеф де Местр|Joseph de Maistre
+TKG M
+matsudaira 1759.1.15 86 Мацудайра Саданобу|Matsudaira Sadanobu
+TKG C
+hokusai 1760.10.31 90 Кацусика Хокусай|Katsushika Hokusai
+ino 1745.2.11 84 Ино Тадатака|Inō Tadataka
+JOE C
+jeong 1762.8.5 86 Чон Яг Ён|Jeong Yak-yong
+MHR G
+holkar 1776.12.3 86 Яшвант Рао Холкар|Yashwantrao Holkar
+scindia 1779.1.1 79 Даулат Рао Шинде|Daulat Rao Scindia
+NPL M newar_culture hindu
+thapa 1775.8.1 84 Бхимсен Тхапа|Bhimsen Thapa
+MYS M kannadiga hindu
+purnaiah 1746.1.1 85 Пурнайя|Purnaiah
+DAI G vietnamese_culture mahayana
+leduyet 1764.1.1 85 Ле Ван Зует|Lê Văn Duyệt
+AYU C
+phu 1786.6.26 73 Сунтон Пу|Sunthorn Phu
+ALG A algerian sunni
+hamidou 1770.1.1 83 Раис Хамиду|Raïs Hamidou
+NSP C castilian catholic
+hidalgo 1753.5.8 82 Мигель Идальго|Miguel Hidalgo
+morelos 1765.9.30 78 Хосе Мария Морелос|José María Morelos
+PEU C castilian catholic
+unanue 1755.8.13 83 Иполито Унануэ|Hipólito Unanue
+NGV C castilian catholic
+caldas 1768.10.4 82 Франсиско Хосе де Кальдас|Francisco José de Caldas
+BZL C portuguese catholic
+aleijadinho 1738.8.29 84 Алейжадинью|Aleijadinho
+QUE G english anglican
+brock 1769.10.6 84 Айзек Брок|Isaac Brock
+HBC C english anglican
+fidler 1769.8.16 81 Питер Фидлер|Peter Fidler
+WAL P greek_culture orthodox
+ypsilantis 1792.12.12 68 Александр Ипсиланти|Alexander Ypsilantis
+WAL C wallachian orthodox
+vacarescu 1786.1.1 72 Янку Вэкэреску|Iancu Văcărescu
+MOL M moldovan orthodox
+sturdza 1762.1.1 75 Иоан Стурдза|Ioan Sturdza
+MOL C moldovan orthodox
+asachi 1788.3.1 70 Георге Асаки|Gheorghe Asachi
+ANH P saxon calvinist
+anhheir 1769.12.27 75 Фридрих Ангальт-Дессауский|Frederick of Anhalt-Dessau
+MKL P lower_saxon lutheran
+mklheir 1778.4.9 76 Фридрих Людвиг Мекленбургский|Frederick Louis of Mecklenburg
+BNB P saxon calvinist
+alexius 1767.6.12 76 Алексиус Фридрих Кристиан|Alexius Frederick Christian
+LPP F angrian calvinist
+paulinelippe 1769.2.23 87 Паулина Липпская|Pauline of Lippe
+MAI M rhine_franconian catholic
+albini 1748.5.14 84 Франц Йозеф фон Альбини|Franz Joseph von Albini
+OLD M lower_saxon lutheran
+regentpeter 1755.1.17 83 Пётр Фридрих Людвиг Ольденбургский|Peter Frederick Louis of Oldenburg
+OLD C lower_saxon lutheran
+tischbein 1751.2.15 79 Иоганн Генрих Вильгельм Тишбейн|Johann Heinrich Wilhelm Tischbein
+NSA M rhine_franconian lutheran
+gagern 1766.6.29 81 Ханс Кристоф фон Гагерн|Hans Christoph von Gagern
+HOH P swabian catholic
+antonalois 1762.6.20 77 Антон Алоис Гогенцоллерн-Зигмарингенский|Anton Aloys of Hohenzollern-Sigmaringen
+NEU C franc_comtois calvinist
+breguet 1747.1.10 87 Абрахам-Луи Бреге|Abraham-Louis Breguet
+STG M high_alemannic catholic
+mueller 1764.12.29 84 Карл Мюллер-Фридберг|Karl Müller-Friedberg
+SIT M arpitan catholic
+stockalper 1758.1.1 80 Каспар Эжен фон Штокальпер|Kaspar Eugen von Stockalper
+SLT M high_alemannic catholic
+glutz 1754.10.31 80 Петер Йозеф Глуц-Рухти|Peter Josef Glutz-Ruchti
+WBG C swabian lutheran
+schelling 1775.1.27 85 Фридрих Шеллинг|Friedrich Schelling
+SCB P angrian lutheran
+georgwilhelm 1784.12.20 74 Георг Вильгельм Шаумбург-Липпский|George William of Schaumburg-Lippe
+WDE P angrian lutheran
+georgwaldeck 1747.5.6 74 Георг Вальдекский|George of Waldeck
+SHS P saxon lutheran
+guenther 1760.9.24 73 Гюнтер Фридрих Карл|Günther Friedrich Karl
+SWZ P saxon lutheran
+rudolstadt 1767.7.21 74 Людвиг Фридрих Шварцбург-Рудольштадтский|Louis Frederick of Schwarzburg-Rudolstadt
+IME M georgian_culture orthodox
+leonidze 1758.1.1 83 Соломон Леонидзе|Solomon Leonidze
+PUN M punjabi sunni
+azizuddin 1780.1.1 81 Факир Азизуддин|Fakir Azizuddin
+TUN M tunisian sunni
+sahib 1765.1.1 84 Юсуф Сахиб ат-Таба|Yusuf Sahib al-Tabi

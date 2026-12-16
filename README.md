@@ -1,6 +1,6 @@
 # Napoleon | Emperor of the French [New Start Dates]
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) · EU5 1.4 · v0.6.2 · English / Русский
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) · EU5 1.4 · v0.7.2 · English / Русский
 
 <img src="media/preview.jpg" width="360" alt="Napoleon | Emperor of the French [New Start Dates]">
 
@@ -8,7 +8,7 @@ How did a young officer from Corsica become Emperor of the French? Lead France, 
 
 **The Third Coalition** is the only playable start in this release. On 1 September 1805, the Grande Armée is marching east and Austria is preparing to enter Bavaria. Can the allies join forces in time? Play through 1850 with revised borders, historic commanders, regional institutions and reworked military budgets for 21 countries.
 
-**Installation** — [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) or extract [Napoleon-0.6.2.zip](https://github.com/FrayTTT/Napoleon-Emperor-of-the-French-New-Start-Dates/releases/download/v0.6.2/Napoleon-0.6.2.zip) into Documents/Paradox Interactive/Europa Universalis V/mod. Enable one copy in a separate playset, disable New Start Dates and choose 1805 in a new game. The folder and mod ID retain their original names for compatibility.
+**Installation** — [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) or extract [Napoleon-0.7.2.zip](https://github.com/FrayTTT/Napoleon-Emperor-of-the-French-New-Start-Dates/releases/download/v0.7.2/Napoleon-0.7.2.zip) into Documents/Paradox Interactive/Europa Universalis V/mod. Enable one copy in a separate playset, disable New Start Dates and choose 1805 in a new game. The folder and mod ID retain their original names for compatibility.
 
 ## Наполеон | Император французов
 
@@ -16,7 +16,17 @@ How did a young officer from Corsica become Emperor of the French? Lead France, 
 
 **Третья коалиция** — единственная доступная кампания. 1 сентября 1805 года Великая армия уходит от Ла-Манша к Рейну. Австрия готовится вступить в Баварию, а русские войска ещё в пути. Успеют ли союзники соединиться? Игра продолжается до конца 1850 года.
 
-В версии 0.6.2 обновлены название, обложка и описание. Игровые данные не изменились. Подпишитесь в мастерской или распакуйте архив **Napoleon-0.6.2.zip** в папку mod игры в документах. Включите только одну копию.
+Подпишитесь в мастерской или распакуйте архив **Napoleon-0.7.2.zip** в папку mod игры в документах. Включите только одну копию и начните новую кампанию.
+
+## 0.7.2 · The Napoleonic Wars / Наполеоновские войны
+
+French expansion drives coalition diplomacy. Napoleon’s authority affects recruitment, morale and discipline. A new opening event sets reserve targets for all countries with territory. France aims for 50,000 men and nine other powers for 20,000 each. A single October check covers shortfalls. Start a new campaign to receive the opening muster.
+
+Рост французских амбиций и напряжённости влияет на формирование коалиций. Авторитет Наполеона даёт бонусы к рекрутам, морали и дисциплине. При мобилизации приходится учитывать состояние экономики и усталость от войны.
+
+Событие «Рекрутский потенциал» назначено на 3 сентября. Франция собирает до 50 тысяч, Россия, Австрия, Британия, Пруссия, Испания, Османская империя, Цин, Швеция и Персия — до 20 тысяч. Для остальных стран цель составляет от 1 до 10 тысяч. Лимит повышен на шесть месяцев. 2 октября один раз восполняется недостача. Существующие армии остаются на своих местах.
+
+[116 исторических справок / Country introductions](History-1805.md) · [191 новый персонаж для 73 стран / Additional characters](Roster-1805.md) · [Проверка ситуации](napoleon/PLAYTEST.md)
 
 ### Possible future campaigns / Идеи для будущих кампаний
 

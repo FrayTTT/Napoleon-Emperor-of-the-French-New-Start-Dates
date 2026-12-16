@@ -1,0 +1,17 @@
+situation_panel = {
+    blockoverride "situation_panel_image" {
+        using = one_country_header_template
+        blockoverride "CountryContext" { datacontext = "[GetCountry('FRA')]" }
+        blockoverride "character_portrait_anchor" { parentanchor = bottom|left }
+        blockoverride "character_religion_visibility" { visible = no }
+        blockoverride "character_name_maximumsize" { maximumsize = { 270 -1 } }
+    }
+    blockoverride "situation_subheader_content" {}
+    blockoverride "situation_panel_main_content" {
+        vbox = {
+            layoutpolicy_horizontal = expanding
+            spacing = 3
+            @ROWS@
+        }
+    }
+}

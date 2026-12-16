@@ -134,4 +134,48 @@ assert 'c:QNG ?= { tc_asia_east_asia = yes' in start
 assert 'c:ETH ?= { tc_africa_basic = yes }' in start
 assert 'tag = QNG NOT = { has_country_modifier = tc_qing_finance }' in effects
 assert 'tc_qing_finance = {' in modifiers
+from napoleon.checks import verify
+verify(out,game)
+root=Path(__file__).parent
+import datetime
+extra={}
+for row in read(root/'people_extra.txt').splitlines():
+    if not row or row.startswith('#'):continue
+    if '|' not in row:
+        tag,role,*_=row.split()
+        continue
+    ident,birth,skill,names=row.split(' ',3)
+    assert datetime.date(*map(int,birth.split('.')))<datetime.date(1805,9,1)
+    assert ident not in extra and 0<int(skill)<=100
+    extra[ident]=(tag,names.split('|'))
+assert {r['Country'] for r in csv.DictReader((root/'balance.csv').open())}<={v[0] for v in extra.values()}
+hist=read(out/'in_game/common/customizable_localization/country_history.txt')
+assert hist.index('tc_history_FRA') < hist.index('country_history_FRA')
+for index,lang in enumerate(('russian','english')):
+    labels=read(out/f'main_menu/localization/{lang}/coalition_l_{lang}.yml')
+    for row in read(root/'history.tsv').splitlines():
+        tag,title,*texts=row.split('|')
+        assert f'localization_key = tc_history_{tag} ' in hist
+        assert f' tc_history_{tag}: "{texts[index]}"' in labels
+    for ident,(tag,names) in extra.items():
+        assert f' tc_{ident}: "{names[index]}"' in labels
+    assert ' nw_tip_quiet: "' in labels
+opening=read(out/'in_game/common/on_action/coalition.txt')
+assert opening.count('tc_schedule_reserve = yes')==1
+assert opening.index('NOT = { has_global_variable = tc_ready }')<opening.index('tc_schedule_reserve = yes')<opening.index('monthly_country_pulse')
+from reserves import TIERS
+reserve=read(out/'in_game/common/scripted_effects/tc_reserves.txt')
+events=read(out/'in_game/events/tc_reserves.txt')
+caps=read(out/'main_menu/common/static_modifiers/tc_reserves.txt')
+for script in [reserve,events,caps]:
+    assert script.count('{')==script.count('}')
+assert 'fire_only_once' not in events and 'remove_variable = tc_reserve_target' in events
+assert 'tcreserves.100 days = 31' in reserve and 'min = 0' in reserve
+assert 'subtract = { value = max_manpower multiply = manpower_percentage }' in reserve
+for n,_ in TIERS:
+    assert f'tcreserves.{n} days = 2' in reserve and f'tcreserves.{n} = {{' in events
+    assert f'modifier = tc_muster_{n} months = 6' in reserve and f'max_manpower = {n}\n' in caps
+    for lang in ['english','russian']:
+        assert f' tc_muster_{n}_desc:' in read(out/f'main_menu/localization/{lang}/coalition_l_{lang}.yml')
+print('Additional people:',len(extra),'countries:',len({v[0] for v in extra.values()}))
 print('Static checks passed. In-game verification still required.')

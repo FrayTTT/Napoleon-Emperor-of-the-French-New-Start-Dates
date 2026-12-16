@@ -1,0 +1,48 @@
+nw_active = {
+    has_global_variable = tc_ready
+    exists = c:FRA
+    c:FRA ?= { has_variable = nw_started }
+    NOT = { has_global_variable = nw_ended }
+}
+nw_emperor = {
+    tag = FRA
+    ruler ?= character:fra_napoleon_1799
+}
+nw_partner = {
+    OR = {
+        tag = GBR tag = HAB tag = RUS tag = SWE tag = PRU
+        tag = SPA tag = POR tag = TUR tag = DAN tag = NED
+    }
+}
+nw_eligible = {
+    nw_partner = yes
+    is_subject = no
+    NOT = { is_allied_with = { target = c:FRA } }
+    NOT = { is_fighting_war_together_with = c:FRA }
+    NOT = { in_union_with = c:FRA }
+    NOT = { has_truce_with = c:FRA }
+    NOT = { giving_scripted_relation = { type = relation_type:anti_coalition_treaty target = c:FRA } }
+}
+nw_can_join = {
+    nw_eligible = yes
+    NOT = { has_country_modifier = nw_member }
+    NOT = { has_variable = nw_declined }
+    c:FRA = { var:nw_tension >= 65 var:nw_cooldown <= 0 }
+}
+nw_can_call = {
+    has_country_modifier = nw_member
+    nw_eligible = yes
+    at_war = no
+    c:FRA = {
+        var:nw_members >= 2
+        var:nw_tension >= 90
+        var:nw_unity >= 40
+        var:nw_fighting = 0
+        var:nw_cooldown <= 0
+        NOT = { has_variable = nw_call_delay }
+    }
+}
+nw_emergency = {
+    at_war = yes
+    OR = { manpower_percentage < 0.1 var:nw_ratio >= 3 capital ?= { NOT = { controller = c:FRA } } }
+}

@@ -1,0 +1,220 @@
+# Country effects. Campaign state belongs to France, membership to individual signatories.
+nw_begin = {
+    if = {
+        limit = { tag = FRA NOT = { has_variable = nw_started } NOT = { has_global_variable = nw_ended } }
+        set_variable = nw_started
+        set_variable = { name = nw_authority value = 85 }
+        set_variable = { name = nw_ambition value = 70 }
+        set_variable = { name = nw_tension value = 80 }
+        set_variable = { name = nw_unity value = 80 }
+        set_variable = { name = nw_number value = 3 }
+        set_variable = { name = nw_mob value = 0 }
+        set_variable = { name = nw_fatigue value = 0 }
+        set_variable = { name = nw_cooldown value = 0 }
+        set_variable = { name = nw_quiet value = 0 }
+        set_variable = { name = nw_land value = num_locations }
+        set_variable = { name = nw_ratio value = 0 }
+        set_variable = nw_formed
+        if = { limit = { has_country_modifier = tc_levy } remove_country_modifier = tc_levy }
+        add_country_modifier = { modifier = nw_legacy years = -1 mode = add_and_extend }
+        every_country = {
+            limit = { OR = { tag = GBR tag = HAB tag = RUS tag = SWE } nw_eligible = yes }
+            nw_sign = yes
+        }
+        nw_count = yes
+        nw_refresh = yes
+    }
+}
+nw_sign = {
+    add_country_modifier = { modifier = nw_member years = -1 mode = add_and_extend }
+}
+nw_leave = {
+    remove_country_modifier = nw_member
+    set_variable = { name = nw_declined months = 12 }
+    c:FRA = { change_variable = { name = nw_unity add = -12 } }
+}
+nw_count = {
+    set_variable = { name = nw_members value = 0 }
+    set_variable = { name = nw_fighting value = 0 }
+    every_country = {
+        limit = { has_country_modifier = nw_member }
+        c:FRA = { change_variable = { name = nw_members add = 1 } }
+        if = {
+            limit = { is_at_war_with = c:FRA }
+            c:FRA = { change_variable = { name = nw_fighting add = 1 } }
+        }
+    }
+}
+nw_strength = {
+    set_variable = { name = nw_ratio value = 0 }
+    if = {
+        limit = { at_war = yes }
+        set_variable = { name = nw_friends value = military_strength }
+        every_country = {
+            limit = { at_war = yes NOT = { tag = FRA } }
+            if = {
+                limit = { is_at_war_with = c:FRA }
+                c:FRA = { change_variable = { name = nw_ratio add = prev.military_strength } }
+            }
+            else_if = {
+                limit = { is_fighting_war_together_with = c:FRA }
+                c:FRA = { change_variable = { name = nw_friends add = prev.military_strength } }
+            }
+        }
+        set_variable = { name = nw_ratio value = { value = var:nw_ratio divide = { value = var:nw_friends min = 1 } } }
+    }
+}
+nw_diplomacy = {
+    if = {
+        limit = { num_locations > var:nw_land }
+        change_variable = { name = nw_ambition add = { value = num_locations subtract = var:nw_land max = 10 } }
+        change_variable = { name = nw_tension add = 4 }
+    }
+    else_if = {
+        limit = { num_locations < var:nw_land }
+        change_variable = { name = nw_ambition add = -3 }
+        change_variable = { name = nw_authority add = -3 }
+    }
+    set_variable = { name = nw_land value = num_locations }
+    if = {
+        limit = { at_war = no }
+        change_variable = { name = nw_ambition add = -0.25 }
+        change_variable = { name = nw_tension add = -1 }
+    }
+    if = {
+        limit = { var:nw_ambition >= 80 }
+        change_variable = { name = nw_tension add = 1.5 }
+    }
+    else_if = {
+        limit = { var:nw_ambition >= 60 }
+        change_variable = { name = nw_tension add = 0.5 }
+    }
+    else = { change_variable = { name = nw_tension add = -0.5 } }
+    if = {
+        limit = { var:nw_cooldown > 0 }
+        change_variable = { name = nw_cooldown add = -1 }
+    }
+    every_country = {
+        limit = { has_country_modifier = nw_member NOT = { is_at_war_with = c:FRA } }
+        if = {
+            limit = { OR = { nw_eligible = no AND = { is_ai = yes c:FRA = { var:nw_unity < 25 } } } }
+            nw_leave = yes
+        }
+    }
+    nw_count = yes
+    if = {
+        limit = { var:nw_fighting > 0 }
+        set_variable = nw_campaign
+        change_variable = { name = nw_unity add = -1 }
+        nw_call_allies = yes
+    }
+    if = {
+        limit = {
+            has_variable = nw_formed
+            OR = {
+                var:nw_unity <= 0
+                var:nw_members < 2
+                AND = { var:nw_fighting = 0 OR = { has_variable = nw_campaign var:nw_tension < 40 } }
+            }
+        }
+        nw_dissolve = yes
+    }
+    if = {
+        limit = { var:nw_cooldown <= 0 var:nw_tension >= 65 }
+        if = {
+            limit = { NOT = { has_variable = nw_round } }
+            set_variable = { name = nw_round months = 6 }
+            every_country = {
+                limit = { nw_can_join = yes }
+                trigger_event_non_silently = nwars.1
+            }
+        }
+        if = {
+            limit = { var:nw_members >= 2 NOT = { has_variable = nw_formed } }
+            set_variable = nw_formed
+            change_variable = { name = nw_number add = 1 }
+            set_variable = { name = nw_unity value = 65 }
+            trigger_event_non_silently = nwars.3
+        }
+        if = {
+            limit = { has_variable = nw_formed var:nw_tension >= 90 var:nw_fighting = 0 NOT = { has_variable = nw_call_delay } }
+            ordered_country = {
+                limit = { nw_can_call = yes }
+                order_by = military_strength
+                max = 1
+                check_range_bounds = no
+                trigger_event_non_silently = nwars.2
+            }
+        }
+    }
+    else_if = {
+        limit = { NOT = { has_variable = nw_formed } var:nw_tension < 40 }
+        every_country = { limit = { has_country_modifier = nw_member } remove_country_modifier = nw_member }
+    }
+}
+nw_dissolve = {
+    every_country = { limit = { has_country_modifier = nw_member } remove_country_modifier = nw_member }
+    remove_variable = nw_formed
+    if = { limit = { has_variable = nw_campaign } remove_variable = nw_campaign }
+    set_variable = { name = nw_cooldown value = 24 }
+    set_variable = { name = nw_unity value = 0 }
+    change_variable = { name = nw_tension add = -25 }
+    nw_count = yes
+    trigger_event_non_silently = nwars.4
+}
+nw_casualties = {
+    if = {
+        limit = { exists = scope:lost_land_units scope:lost_land_units > 0 NOT = { has_variable = nw_losses } }
+        set_variable = { name = nw_losses months = 1 }
+        change_variable = { name = nw_fatigue add = 1 }
+    }
+}
+nw_mobilization = {
+    if = {
+        limit = { at_war = no }
+        set_variable = { name = nw_mob value = 0 }
+        change_variable = { name = nw_fatigue add = -2 }
+    }
+    else = {
+        if = {
+            limit = { is_ai = yes }
+            if = {
+                limit = { nw_emergency = yes var:nw_fatigue < 80 }
+                set_variable = { name = nw_mob value = 4 }
+            }
+            else_if = {
+                limit = { var:nw_fatigue >= 65 }
+                set_variable = { name = nw_mob value = 1 }
+            }
+            else_if = {
+                limit = { OR = { var:nw_ratio >= 2 manpower_percentage < 0.25 } }
+                set_variable = { name = nw_mob value = 3 }
+            }
+            else_if = {
+                limit = { OR = { var:nw_fighting > 0 var:nw_ratio >= 1.25 } }
+                set_variable = { name = nw_mob value = 2 }
+            }
+            else = { set_variable = { name = nw_mob value = 1 } }
+        }
+        if = {
+            limit = { var:nw_mob = 4 nw_emergency = no }
+            set_variable = { name = nw_mob value = 3 }
+        }
+        if = { limit = { var:nw_mob = 4 } change_variable = { name = nw_fatigue add = 5 } }
+        else_if = { limit = { var:nw_mob = 3 } change_variable = { name = nw_fatigue add = 2.5 } }
+        else_if = { limit = { var:nw_mob = 2 } change_variable = { name = nw_fatigue add = 1 } }
+        else_if = { limit = { var:nw_mob = 1 } change_variable = { name = nw_fatigue add = 0.25 } }
+        else = { change_variable = { name = nw_fatigue add = -0.5 } }
+    }
+}
+nw_tick = {
+    nw_diplomacy = yes
+    nw_strength = yes
+    nw_mobilization = yes
+    nw_refresh = yes
+    if = {
+        limit = { at_war = no var:nw_tension < 20 NOT = { has_variable = nw_formed } }
+        change_variable = { name = nw_quiet add = 1 }
+    }
+    else = { set_variable = { name = nw_quiet value = 0 } }
+}

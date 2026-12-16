@@ -1,0 +1,56 @@
+nw_wars|Наполеоновские войны|The Napoleonic Wars
+nw_quiet|Месяцы устойчивого мира|Months of lasting peace
+nw_tip_quiet|Месяцев мира подряд при напряжённости ниже 20 и без коалиции против Франции — [GetCountry('FRA').MakeScope.GetVariable('nw_quiet').GetValue] из 36|Consecutive months of peace below 20 tension with no coalition against France — [GetCountry('FRA').MakeScope.GetVariable('nw_quiet').GetValue] of 36
+nw_wars_desc|Великая армия идёт к Дунаю. Сумеют ли противники Франции объединиться, пока Наполеон не разбил их поодиночке? Рост французских владений ведёт к созданию новых коалиций. Долгий мир даёт Европе шанс договориться.|The Grande Armée marches toward the Danube. Can the powers unite before Napoleon defeats them one by one? French expansion draws new coalitions together. Sustained peace opens the way to a settlement.
+nw_settlement|Завершение наполеоновских войн|End of the Napoleonic Wars
+nw_settlement_desc|Для мирного завершения нужны три года мира во Франции без действующей коалиции при напряжённости ниже 20. Ситуация также завершается с исчезновением Франции или в декабре 1850 года.|A settlement requires three years of French peace with tension below 20 and no active coalition. The situation also ends if France ceases to exist or December 1850 arrives.
+nw_france|Франция|France
+nw_enemies|Противники Франции|Enemies of France
+nw_label_authority|Авторитет Наполеона|Napoleon’s authority
+nw_tip_authority|Победы дают 2 очка, поражения отнимают 4. Каждый эффект срабатывает раз в месяц. При авторитете 80–89 Франция получает +80% к рекрутам, +15% к морали и +4% к дисциплине. Личный бонус действует, пока Наполеон правит.|Wins grant 2 points and defeats cost 4, each once per month. At 80–89 France gains +80% manpower, +15% morale and +4% discipline. Only Napoleon benefits while ruling.
+nw_label_ambition|Амбиции Франции|French ambition
+nw_tip_ambition|Объявление войны даёт 5 очков. Присоединение районов приносит до 10 очков в месяц. В мирное время амбиции снижаются на 3 в год.|Declaring war adds 5 points. Territorial gains add up to 10 a month. Peace lowers ambition by 3 per year.
+nw_label_tension|Напряжённость|European tension
+nw_tip_tension|С 65 идут переговоры. С 90 один из участников может предложить войну. Мир и дипломатические уступки снижают напряжённость.|Talks begin at 65. At 90 a member may propose war. Peace and diplomatic concessions reduce tension.
+nw_label_unity|Единство коалиции|Coalition unity
+nw_tip_unity|Поддержка Британии укрепляет союз. Поражения, выход участников и затяжная война подрывают его. При нуле коалиция распадается. Идущие войны продолжаются.|British subsidies help. Defeats, defections and a long war weaken the pact. At zero it dissolves. Existing wars continue.
+nw_label_fatigue|Усталость от призыва|Conscription fatigue
+nw_tip_fatigue|Призыв и потери истощают страну. Штрафы к рекрутам начинаются с 21 очка и достигают 60% при 81. В мирное время усталость снижается на 2 в месяц.|Conscription and losses exhaust France. Manpower penalties begin at 21 and reach 60% at 81. Peace removes 2 points a month.
+nw_label_mob|Уровень призыва|Mobilization level
+nw_tip_mob|0 — мирное положение, 1 — ограниченный призыв, 2 — всеобщий призыв, 3 — массовая мобилизация, 4 — отечество в опасности. С наступлением мира армия переходит на обычный набор.|0 peacetime, 1 limited, 2 general, 3 mass mobilization, 4 fatherland in danger. Conscription resets in peace.
+nw_label_number|Номер последней коалиции|Latest coalition number
+nw_tip_number|Кампания начинается с третьей коалиции. Номер растёт при новом объединении как минимум двух держав.|The campaign opens with the Third Coalition. Each new pact of at least two powers advances the number.
+nw_label_members|Подписали договор|Signatories
+nw_tip_members|Участники обязуются поддержать друг друга в войне с Францией. Жёлтым отмечены участники, которые ещё не вступили в войну.|Members pledge to support each other against France. Yellow marks signatories still at peace with France.
+nw_label_fighting|Воюют с Францией|Members at war
+nw_tip_fighting|Число участников коалиции, уже воюющих с Францией.|Signatories currently fighting France.
+nw_label_cooldown|До переговоров, мес.|Truce in talks, months
+nw_tip_cooldown|После распада коалиции новые переговоры приостановлены на 24 месяца.|After a coalition dissolves, negotiations pause for 24 months.
+nw_label_ratio|Силы врагов к союзным|Enemy to allied strength
+nw_tip_ratio|Во время войны с коалицией при превосходстве врага в 1,25 / 1,5 / 2 / 3 раза Франция получает +10 / 20 / 35 / 50% к рекрутам. Учитываются воюющие союзники.|In a coalition war, ratios of 1.25, 1.5, 2 and 3 grant France +10%, +20%, +35% and +50% manpower. Allies fighting alongside France count.
+nw_mobilize|Расширить призыв|Expand conscription
+nw_mobilize_desc|Повысить призыв на одну ступень. Прирост рекрутов по ступеням составляет 25%, 50%, 100% и 200%. Производство падает на 3%, 7%, 15% и 30%. Последняя ступень требует менее 10% резерва, потери контроля над столицей или тройного превосходства врагов. Следующий приказ через два месяца.|Raise conscription by one level. The four levels grant 25%, 50%, 100% and 200% manpower at a production cost of 3%, 7%, 15% and 30%. The final level requires less than 10% reserves, loss of capital control or threefold enemy superiority. Orders can change every two months.
+nw_stand_down|Сократить призыв|Reduce conscription
+nw_stand_down_desc|Снизить призыв на одну ступень, чтобы сократить нагрузку на экономику и сословия. Следующий приказ через два месяца.|Reduce conscription by one step to ease pressure on production and estates. Orders can change every two months.
+nw_congress|Созвать мирный конгресс|Call a peace congress
+nw_congress_desc|За 600 монет и 5 очков авторитета снизить напряжённость на 15, амбиции на 10. Раз в два года в мирное время.|Spend 600 gold and 5 authority to lower tension by 15 and ambition by 10. Available every two years in peace.
+nw_pledge|Подписать договор против Франции|Sign the coalition pact
+nw_pledge_desc|Принять обязательство вступить в общую войну против Франции, если союзник возглавит одну из сторон. Единство вырастет на 5.|Commit to joining a war against France when another member leads your side. Unity rises by 5.
+nw_withdraw|Покинуть коалицию|Leave the coalition
+nw_withdraw_desc|Покинуть союз в мирное время. Единство снизится на 12. Повторное вступление возможно через год.|Leave while at peace with France. Unity falls by 12. You can rejoin after a year.
+nw_subsidy|Выделить британские субсидии|Send British subsidies
+nw_subsidy_desc|Перевести 600 монет сильнейшему из воюющих с Францией партнёров. Единство вырастет на 5. Раз в полгода при наличии 1200 монет.|Transfer 600 gold to the strongest other member fighting France. Gain 5 unity. Available every six months with 1200 gold in the treasury.
+nwars.1.title|Союз против Франции|A league against France
+nwars.1.desc|Из европейских столиц прибывают посланники с проектом договора. Если один из подписантов возглавит войну с Францией, другие обязуются прийти на помощь. Выйти из договора можно лишь до вступления в войну с Францией.|Envoys bring a pact from the courts of Europe. If a signatory leads a war against France, the others pledge to join. We can withdraw only while at peace with France.
+nwars.1.a|Подписать договор|Sign the pact
+nwars.1.b|Сохранять нейтралитет полтора года|Stay neutral for eighteen months
+nwars.2.title|Час решения|The hour of decision
+nwars.2.desc|Партнёры по коалиции ждут нашего ответа. Начать войну теперь или дать армии ещё полгода на подготовку?|The coalition awaits our answer. Shall we declare war or give the army six more months to prepare?
+nwars.2.a|Объявить войну Франции|Declare war on France
+nwars.2.b|Отложить решение на полгода|Wait six months
+nwars.3.title|Европа вновь объединилась|Europe unites again
+nwars.3.desc|Наши противники скрепили подписями новый договор. Пока союзники не объявили войну, мы можем попытаться снизить напряжённость на конгрессе.|Our rivals have signed another pact. A peace congress may ease tensions before war breaks out.
+nwars.3.a|Следить за переговорами|Follow the negotiations
+nwars.4.title|Распад коалиции|The coalition dissolves
+nwars.4.desc|Партнёры отказались от совместных обязательств. В ближайшие два года новой коалиции не будет. С оставшимися противниками придётся заключить мир отдельно.|Our rivals have set aside their mutual commitments for two years. We still need to negotiate peace in any ongoing wars.
+nwars.4.a|Воспользуемся передышкой|Make use of the respite

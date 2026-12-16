@@ -1,0 +1,43 @@
+nw_wars = {
+    monthly_spawn_chance = monthly_spawn_chance_unique
+    can_start = {
+        has_global_variable = tc_ready
+        NOT = { has_global_variable = nw_ended }
+        current_date >= 1805.9.1
+        exists = c:FRA
+    }
+    visible = {
+        OR = { tag = FRA nw_partner = yes capital ?= { continent = continent:europe } is_human = yes }
+    }
+    on_start = { c:FRA ?= { nw_begin = yes } }
+    on_monthly = { c:FRA ?= { nw_tick = yes } }
+    outcome = {
+        name = "nw_settlement"
+        desc = "nw_settlement_desc"
+        trigger = {
+            OR = {
+                NOT = { exists = c:FRA }
+                custom_tooltip = {
+                    text = nw_tip_quiet
+                    c:FRA ?= { var:nw_quiet >= 36 }
+                }
+                current_date >= 1850.12.1
+            }
+        }
+    }
+    on_ended = {
+        set_global_variable = nw_ended
+        every_country = {
+            if = { limit = { has_country_modifier = nw_member } remove_country_modifier = nw_member }
+            if = { limit = { has_variable = nw_started } nw_clear = yes }
+        }
+    }
+    map_color = {
+        if = { limit = { owner ?= { tag = FRA } } value = blue }
+        else_if = { limit = { owner ?= { is_at_war_with = c:FRA } } value = red }
+        else_if = { limit = { owner ?= { has_country_modifier = nw_member } } value = yellow }
+    }
+    legend_key = { desc = "nw_france" color = blue require_color_on_map = yes }
+    legend_key = { desc = "nw_enemies" color = red require_color_on_map = yes }
+    legend_key = { desc = "nw_member" color = yellow require_color_on_map = yes }
+}

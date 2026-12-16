@@ -1,0 +1,69 @@
+namespace = nwars
+nwars.1 = {
+    type = country_event
+    title = nwars.1.title
+    desc = nwars.1.desc
+    outcome = neutral
+    illustration_tags = { 10 = regular 10 = exterior }
+    trigger = { nw_active = yes nw_can_join = yes }
+    option = {
+        name = nwars.1.a
+        trigger = { nw_can_join = yes }
+        ai_chance = {
+            base = 35
+            modifier = { factor = 4 OR = { tag = GBR tag = HAB tag = RUS is_at_war_with = c:FRA } }
+            modifier = { factor = 0.1 c:FRA = { var:nw_number = 3 has_variable = nw_formed } NOT = { is_at_war_with = c:FRA } }
+            modifier = { factor = 2 c:FRA = { var:nw_tension >= 90 } }
+            modifier = { factor = 0.2 at_war = yes NOT = { is_at_war_with = c:FRA } }
+            modifier = { factor = 0.2 manpower_percentage < 0.2 }
+        }
+        nw_sign = yes
+        c:FRA = { change_variable = { name = nw_unity add = 5 } nw_count = yes }
+    }
+    option = {
+        name = nwars.1.b
+        ai_chance = { base = 65 }
+        set_variable = { name = nw_declined months = 18 }
+    }
+}
+nwars.2 = {
+    type = country_event
+    title = nwars.2.title
+    desc = nwars.2.desc
+    outcome = neutral
+    illustration_tags = { 10 = regular 10 = exterior }
+    trigger = { nw_active = yes nw_can_call = yes }
+    option = {
+        name = nwars.2.a
+        trigger = { nw_can_call = yes }
+        ai_chance = {
+            base = 65
+            modifier = { factor = 0.1 manpower_percentage < 0.3 }
+            modifier = { factor = 0.2 monthly_balance < 0 }
+            modifier = { factor = 1.5 c:FRA = { var:nw_members >= 4 } }
+        }
+        c:FRA = { set_variable = { name = nw_call_delay months = 12 } }
+        declare_war_with_cb = { target = c:FRA type = casus_belli:cb_coalition }
+    }
+    option = {
+        name = nwars.2.b
+        ai_chance = { base = 35 }
+        c:FRA = { set_variable = { name = nw_call_delay months = 6 } }
+    }
+}
+nwars.3 = {
+    type = country_event
+    title = nwars.3.title
+    desc = nwars.3.desc
+    outcome = neutral
+    illustration_tags = { 10 = regular 10 = exterior }
+    option = { name = nwars.3.a }
+}
+nwars.4 = {
+    type = country_event
+    title = nwars.4.title
+    desc = nwars.4.desc
+    outcome = neutral
+    illustration_tags = { 10 = regular 10 = exterior }
+    option = { name = nwars.4.a }
+}

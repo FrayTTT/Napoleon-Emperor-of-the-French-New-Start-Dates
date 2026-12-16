@@ -8,13 +8,13 @@ def read(p): return p.read_text(encoding='utf-8-sig')
 def put(p,t):
     p=out/p
     p.parent.mkdir(parents=True,exist_ok=True)
-    p.write_text(t,encoding='utf-8-sig' if p.suffix=='.yml' else 'utf-8',newline='\n')
+    p.write_text(t,encoding='utf-8-sig' if p.suffix=='.yml' or p.stem.startswith('nw') else 'utf-8',newline='\n')
 meta=json.loads(read(src/'.metadata/metadata.json'))
 assert meta['id']=='eu5_new_start_dates' and meta['version']=='1.2.0'
 if out.exists():
     assert not out.is_symlink() and json.loads(read(out/'.metadata/metadata.json'))['id']=='coalition1805'
     shutil.rmtree(out)
-put('.metadata/metadata.json',json.dumps(dict(name='Napoleon | Emperor of the French [New Start Dates]',id='coalition1805',version='0.6.2',supported_game_version='1.4.*',short_description='Explore the Napoleonic era. The Third Coalition is playable from September 1805 to 1850.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
+put('.metadata/metadata.json',json.dumps(dict(name='Napoleon | Emperor of the French [New Start Dates]',id='coalition1805',version='0.7.2',supported_game_version='1.4.*',short_description='The Napoleonic Wars. Lead France or build a coalition, September 1805 to 1850.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
 shutil.copyfile(root/'media/cover.png',out/'.metadata/thumbnail.png')
 date='1805.9.1'
 folder='main_menu/setup/1805/'
@@ -121,23 +121,30 @@ def field(t,key):return re.search(r'\b'+key+r' = (\w+)',t)[1]
 def capital(k):return field(countries[k],'capital')
 def king(k):return field(countries[k],'ruler')
 roles=collections.Counter()
-for l in read(root/'people.txt').splitlines():
+for l in (read(root/'people.txt')+'\n'+read(root/'people_extra.txt')).splitlines():
     if not l or l.startswith('#'):continue
-    if '|' not in l:k,r=l.split();continue
+    if '|' not in l:
+        k,r,*origin=l.split()
+        assert k in owner.values() and len(origin) in (0,2),l
+        continue
     id,b,v,names=l.split(' ',3)
     id='tc_'+id
     assert id not in chars and tuple(map(int,b.split('.')))<(1805,9,1)
     label(id,*names.split('|'))
     roles[r]+=1
-    ref=chars[dict(NED='ned_lodewijk_1806',UBV='pal_karl_1742').get(k,king(k))]
-    culture=dict(SWE='swedish',POR='portuguese',NED='low_franconian',ITA='lombard',DAN='danish',UBV='danube_bavarian').get(k,field(ref,'culture'))
-    religion=dict(NED='calvinist').get(k,field(ref,'religion'))
+    if origin:
+        culture,religion=origin
+    else:
+        ref=chars[dict(NED='ned_lodewijk_1806',UBV='pal_karl_1742').get(k,king(k))]
+        culture=dict(SWE='swedish',POR='portuguese',NED='low_franconian',ITA='lombard',DAN='danish',UBV='danube_bavarian').get(k,field(ref,'culture'))
+        religion=dict(NED='calvinist').get(k,field(ref,'religion'))
     skill=dict(G='mil',A='mil',M='adm',R='adm').get(r,'dip')
     abilities={'adm':54,'dip':58,'mil':45}
     abilities[skill]=v
     if id in ['tc_talleyrand','tc_metternich','tc_czartoryski','tc_castlereagh']:abilities['dip']=v
     entries=dict(culture=culture,religion=religion,estate='nobles_estate',**abilities,birth_date=b,birth=capital(k),tag=k)
     if r=='F':entries['female']='yes'
+    if r=='C':entries['estate']='burghers_estate'
     if r=='G':entries['general_trait']=['defensive_planner','goal_oriented','inspirational_leader_general','master_of_arms'][roles[r]%4]
     if r=='A':entries['admiral_trait']=['ironside','ruthless_blockader','naval_showman'][roles[r]%3]
     if r=='M':entries['cabinet_trait']='influential'
@@ -151,7 +158,13 @@ def family(dad,mom,kids='',dyn=None):
         if dyn:change(key(child),'dynasty',dyn+'_dynasty')
 family(king('FRA'),'josephine')
 family(None,'josephine','hortense eugene')
-family('carlo','letizia','fra_napoleon_1799 nap_giuseppe_1806 ned_lodewijk_1806 wes_jerome_1807 caroline pauline','bonaparte')
+family('carlo','letizia','fra_napoleon_1799 nap_giuseppe_1806 ned_lodewijk_1806 wes_jerome_1807 caroline pauline elisa','bonaparte')
+family('felice','elisa')
+family(king('IRA'),None,'abbasmirza dowlatshah')
+family(king('BRU'),None,'blackduke')
+family(king('ANH'),None,'anhheir')
+family(king('MKL'),None,'mklheir')
+family(king('WAL'),None,'ypsilantis')
 family('ned_lodewijk_1806','hortense','charles louisjr','bonaparte')
 family('nap_giuseppe_1806','julie','zenaide charlotteb','bonaparte')
 family(mur,'caroline','achille letiziam lucienm')
@@ -369,6 +382,8 @@ cards=[
 ('TUR','Селим III пытается укрепить центральную власть.','Selim III seeks to strengthen central authority.'),
 ('USA','Развивайте земли Луизианы и защищайте нейтральное судоходство.','Develop Louisiana and defend neutral shipping.')]
 for k,ru,en in cards:label(k+'_1805_scenario_desc',ru,en)
+from reserves import generate_reserves
+generate_reserves(put,label)
 label('tc1805.1.title','Перейти Инн?','Cross the Inn?')
 label('tc1805.1.desc','Мак предлагает войти в Баварию до прибытия русских войск. Промедление даст Наполеону время подтянуть корпуса, но в одиночку мы рискуем попасть в окружение.','Mack proposes marching into Bavaria before Russian reinforcements arrive. Delay gives Napoleon time to concentrate his corps, but an isolated army risks encirclement.')
 label('tc1805.1.a','Вступить в Баварию','March into Bavaria')
@@ -385,12 +400,18 @@ tc1805.1 = {
     trigger = {
         tag = HAB
         has_global_variable = tc_ready
+        has_country_modifier = nw_member
+        c:FRA ?= { var:nw_unity >= 40 }
         exists = c:UBV
         NOT = { is_at_war_with = c:UBV }
     }
     option = {
         name = tc1805.1.a
-        ai_chance = { base = 95 }
+        ai_chance = {
+            base = 60
+            modifier = { factor = 2 c:RUS ?= { has_country_modifier = nw_member } }
+            modifier = { factor = 0.2 manpower_percentage < 0.25 }
+        }
         declare_war_with_cb = {
             target = c:UBV
             target_province = c:UBV.capital.province
@@ -399,10 +420,14 @@ tc1805.1 = {
     }
     option = {
         name = tc1805.1.b
-        ai_chance = { base = 5 }
+        ai_chance = { base = 40 }
     }
 }
 ''')
+from history1805 import histories
+histories(root,maps.parents[1],read,put,label,owner,europe,targets)
+from napoleon import generate
+generate(put,label)
 for lang,strings in loc.items():
     for k in 'french_finance hab_district gbr_district austrian_finance british_finance qing_finance logistics budget levy prefecture excise'.split():
         strings['STATIC_MODIFIER_NAME_tc_'+k]=strings['tc_'+k]
@@ -532,7 +557,6 @@ for k in targets:
     add_country_modifier = { modifier = tc_logistics years = -1 mode = add_and_extend }
     tc_setup_economy = yes
     add_gold = { value = monthly_income_trade_and_tax multiply = 6 }
-    add_manpower = { value = monthly_manpower multiply = 12 }
     add_sailors = { value = monthly_sailors multiply = 12 }
 }''')
 put('in_game/common/scripted_effects/tc_economy.txt','''
@@ -616,6 +640,11 @@ tc_start = {
         set_global_variable = tc_ready
         c:HAB ?= { trigger_event_non_silently = { id = tc1805.1 days = 7 } }
 '''+'\n'.join(startup+fleet)+'''
+        c:FRA ?= { nw_begin = yes }
+        every_country = {
+            limit = { num_locations > 0 }
+            tc_schedule_reserve = yes
+        }
     }
  }
 }
@@ -642,7 +671,7 @@ tc_economy = {
             add_country_modifier = { modifier = tc_budget months = 6 mode = add_and_extend }
         }
         if = {
-            limit = { OR = { monthly_manpower < 0 monthly_sailors < 0 } NOT = { has_country_modifier = tc_levy } }
+            limit = { NOT = { AND = { tag = FRA nw_active = yes } } OR = { monthly_manpower < 0 monthly_sailors < 0 } NOT = { has_country_modifier = tc_levy } }
             add_country_modifier = { modifier = tc_levy months = 6 mode = add_and_extend }
         }
     }

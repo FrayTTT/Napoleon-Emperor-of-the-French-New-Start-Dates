@@ -1,0 +1,61 @@
+on_war_declared = { on_actions = { nw_declaration } }
+nw_declaration = {
+    effect = {
+        if = {
+            limit = { nw_active = yes scope:actor ?= { tag = FRA } }
+            c:FRA = {
+                change_variable = { name = nw_ambition add = 5 }
+                change_variable = { name = nw_tension add = 10 }
+            }
+        }
+    }
+}
+on_battle_won = { on_actions = { nw_victory } }
+nw_victory = {
+    effect = {
+        if = {
+            limit = { nw_active = yes scope:actor.owner ?= { tag = FRA } }
+            c:FRA = {
+                nw_casualties = yes
+                if = {
+                    limit = { NOT = { has_variable = nw_won_recently } }
+                    set_variable = { name = nw_won_recently months = 1 }
+                    change_variable = { name = nw_authority add = 2 }
+                    if = {
+                        limit = { scope:target.owner ?= { has_country_modifier = nw_member } }
+                        change_variable = { name = nw_unity add = -4 }
+                    }
+                }
+            }
+        }
+    }
+}
+on_battle_lost = { on_actions = { nw_defeat } }
+nw_defeat = {
+    effect = {
+        if = {
+            limit = { nw_active = yes scope:actor.owner ?= { tag = FRA } }
+            c:FRA = {
+                nw_casualties = yes
+                if = {
+                    limit = { NOT = { has_variable = nw_lost_recently } }
+                    set_variable = { name = nw_lost_recently months = 1 }
+                    change_variable = { name = nw_authority add = -4 }
+                    if = {
+                        limit = { scope:target.owner ?= { has_country_modifier = nw_member } }
+                        change_variable = { name = nw_unity add = 3 }
+                    }
+                }
+            }
+        }
+    }
+}
+on_ruler_death = { on_actions = { nw_succession } }
+nw_succession = {
+    effect = {
+        if = {
+            limit = { nw_active = yes tag = FRA scope:old_ruler ?= character:fra_napoleon_1799 }
+            nw_strip_authority = yes
+        }
+    }
+}
