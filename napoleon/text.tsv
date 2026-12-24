@@ -11,7 +11,7 @@ nw_tip_authority|Победы дают 2 очка, поражения отним
 nw_label_ambition|Амбиции Франции|French ambition
 nw_tip_ambition|Объявление войны даёт 5 очков. Присоединение районов приносит до 10 очков в месяц. В мирное время амбиции снижаются на 3 в год.|Declaring war adds 5 points. Territorial gains add up to 10 a month. Peace lowers ambition by 3 per year.
 nw_label_tension|Напряжённость|European tension
-nw_tip_tension|С 65 идут переговоры. С 90 один из участников может предложить войну. Мир и дипломатические уступки снижают напряжённость.|Talks begin at 65. At 90 a member may propose war. Peace and diplomatic concessions reduce tension.
+nw_tip_tension|С 65 идут переговоры, с 70 коалиция может начать войну. При амбициях от 60 напряжённость растёт даже в мирное время.|Talks begin at 65 and the coalition can propose war at 70. At 60 ambition or more, tension rises even in peacetime.
 nw_label_unity|Единство коалиции|Coalition unity
 nw_tip_unity|Поддержка Британии укрепляет союз. Поражения, выход участников и затяжная война подрывают его. При нуле коалиция распадается. Идущие войны продолжаются.|British subsidies help. Defeats, defections and a long war weaken the pact. At zero it dissolves. Existing wars continue.
 nw_label_fatigue|Усталость от призыва|Conscription fatigue
@@ -25,11 +25,17 @@ nw_tip_members|Участники обязуются поддержать дру
 nw_label_fighting|Воюют с Францией|Members at war
 nw_tip_fighting|Число участников коалиции, уже воюющих с Францией.|Signatories currently fighting France.
 nw_label_cooldown|До переговоров, мес.|Truce in talks, months
-nw_tip_cooldown|После распада коалиции новые переговоры приостановлены на 24 месяца.|After a coalition dissolves, negotiations pause for 24 months.
+nw_tip_cooldown|После распада коалиции переговоры возобновятся через шесть месяцев.|Talks may resume six months after the coalition dissolves.
 nw_label_ratio|Силы врагов к союзным|Enemy to allied strength
 nw_tip_ratio|Во время войны с коалицией при превосходстве врага в 1,25 / 1,5 / 2 / 3 раза Франция получает +10 / 20 / 35 / 50% к рекрутам. Учитываются воюющие союзники.|In a coalition war, ratios of 1.25, 1.5, 2 and 3 grant France +10%, +20%, +35% and +50% manpower. Allies fighting alongside France count.
-nw_mobilize|Расширить призыв|Expand conscription
-nw_mobilize_desc|Повысить призыв на одну ступень. Прирост рекрутов по ступеням составляет 25%, 50%, 100% и 200%. Производство падает на 3%, 7%, 15% и 30%. Последняя ступень требует менее 10% резерва, потери контроля над столицей или тройного превосходства врагов. Следующий приказ через два месяца.|Raise conscription by one level. The four levels grant 25%, 50%, 100% and 200% manpower at a production cost of 3%, 7%, 15% and 30%. The final level requires less than 10% reserves, loss of capital control or threefold enemy superiority. Orders can change every two months.
+nw_mobilize|Объявить мобилизацию|Order mobilisation
+nw_challenge|Бросить вызов Франции|Challenge France
+nw_challenge_desc|Снять взаимное перемирие с Францией и получить повод для войны на два года. Напряжённость увеличится на 10. Повторный вызов между этими странами возможен через год. Войну нужно объявить отдельно.|End any mutual truce with France and gain a two-year casus belli. Tension rises by 10. The two countries can issue another challenge in one year. Declare war separately.
+nw_ultimatum|Предъявить ультиматум|Issue an ultimatum
+nw_ultimatum_desc|Выберите участника коалиции или державу из числа её возможных участников, с которой действует перемирие. Перемирие снимается, а Франция получает повод для войны на два года. Амбиции вырастут на 5, напряжённость на 10. Повторно выбрать ту же страну можно через год. Войну нужно объявить отдельно.|Choose a coalition member or a potential member under truce. End the truce and gain a two-year casus belli. Gain 5 ambition and 10 tension. The same country may be challenged again in one year. Declare war separately.
+tc_revanche|Возобновление военных действий|Renewed hostilities
+tc_revanche_desc|Захватите столицу противника, чтобы навязать ему новые условия мира.|Take the enemy capital to impose new peace terms.
+nw_mobilize_desc|Повысить призыв на ступень. При Наполеоне повышение раз в 12 месяцев даёт 60 000 рекрутов сразу и столько же к лимиту на полгода. Бонус к набору по ступеням составляет 25%, 50%, 100% и 200%. Производство падает на 3%, 7%, 15% и 30%. Последняя ступень требует менее 10% резерва, потери столицы или тройного превосходства врагов. Следующий приказ через два месяца.|Raise conscription one level. Under Napoleon, raising the level grants 60,000 recruits immediately and equal reserve capacity for six months, once per year. Recruitment rises by 25%, 50%, 100% or 200% and production falls by 3%, 7%, 15% or 30%. The final level requires under 10% reserves, an occupied capital or threefold enemy superiority. Orders can change every two months.
 nw_stand_down|Сократить призыв|Reduce conscription
 nw_stand_down_desc|Снизить призыв на одну ступень, чтобы сократить нагрузку на экономику и сословия. Следующий приказ через два месяца.|Reduce conscription by one step to ease pressure on production and estates. Orders can change every two months.
 nw_congress|Созвать мирный конгресс|Call a peace congress
@@ -52,5 +58,5 @@ nwars.3.title|Европа вновь объединилась|Europe unites aga
 nwars.3.desc|Наши противники скрепили подписями новый договор. Пока союзники не объявили войну, мы можем попытаться снизить напряжённость на конгрессе.|Our rivals have signed another pact. A peace congress may ease tensions before war breaks out.
 nwars.3.a|Следить за переговорами|Follow the negotiations
 nwars.4.title|Распад коалиции|The coalition dissolves
-nwars.4.desc|Партнёры отказались от совместных обязательств. В ближайшие два года новой коалиции не будет. С оставшимися противниками придётся заключить мир отдельно.|Our rivals have set aside their mutual commitments for two years. We still need to negotiate peace in any ongoing wars.
+nwars.4.desc|Партнёры отказались от совместных обязательств. Через полгода снова начнутся переговоры. С оставшимися противниками придётся заключить мир отдельно.|Our rivals have set aside their mutual commitments. Talks can resume in six months. Any ongoing wars still require separate peace settlements.
 nwars.4.a|Воспользуемся передышкой|Make use of the respite

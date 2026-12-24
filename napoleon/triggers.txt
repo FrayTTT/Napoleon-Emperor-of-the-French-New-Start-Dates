@@ -14,14 +14,26 @@ nw_partner = {
         tag = SPA tag = POR tag = TUR tag = DAN tag = NED
     }
 }
-nw_eligible = {
+nw_opponent = {
     nw_partner = yes
     is_subject = no
     NOT = { is_allied_with = { target = c:FRA } }
     NOT = { is_fighting_war_together_with = c:FRA }
     NOT = { in_union_with = c:FRA }
-    NOT = { has_truce_with = c:FRA }
     NOT = { giving_scripted_relation = { type = relation_type:anti_coalition_treaty target = c:FRA } }
+}
+nw_armistice = {
+    OR = { has_truce_with = c:FRA c:FRA = { has_truce_with = prev } }
+}
+nw_eligible = {
+    nw_opponent = yes
+    nw_armistice = no
+}
+nw_revanche_target = {
+    nw_opponent = yes
+    NOT = { is_at_war_with = c:FRA }
+    NOT = { has_variable = nw_revanche_wait }
+    OR = { has_country_modifier = nw_member nw_armistice = yes }
 }
 nw_can_join = {
     nw_eligible = yes
@@ -35,7 +47,7 @@ nw_can_call = {
     at_war = no
     c:FRA = {
         var:nw_members >= 2
-        var:nw_tension >= 90
+        var:nw_tension >= 70
         var:nw_unity >= 40
         var:nw_fighting = 0
         var:nw_cooldown <= 0

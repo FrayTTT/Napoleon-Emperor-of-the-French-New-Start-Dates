@@ -14,7 +14,7 @@ assert meta['id']=='eu5_new_start_dates' and meta['version']=='1.2.0'
 if out.exists():
     assert not out.is_symlink() and json.loads(read(out/'.metadata/metadata.json'))['id']=='coalition1805'
     shutil.rmtree(out)
-put('.metadata/metadata.json',json.dumps(dict(name='Napoleon | Emperor of the French [New Start Dates]',id='coalition1805',version='0.7.2',supported_game_version='1.4.*',short_description='The Napoleonic Wars. Lead France or build a coalition, September 1805 to 1850.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
+put('.metadata/metadata.json',json.dumps(dict(name='Napoleon | Emperor of the French [New Start Dates]',id='coalition1805',version='0.7.3',supported_game_version='1.4.*',short_description='The Napoleonic Wars. Lead France or build a coalition, September 1805 to 1850.',tags=['Historical'],relationships=[],game_custom_data={'multiplayer_synchronized':True}),indent=2))
 shutil.copyfile(root/'media/cover.png',out/'.metadata/thumbnail.png')
 date='1805.9.1'
 folder='main_menu/setup/1805/'
@@ -66,6 +66,7 @@ def replace_ruler(k,x):
     countries[k]=re.sub(r'\bruler = \w+',f'ruler = {x}',countries[k],count=1)
 for k,x in dict(TUR='tur_selim_1789',NAP='nap_ferrante_1759',NED='tc_schimmelpenninck',UBV='tc_max').items():replace_ruler(k,x)
 countries['FRA']=countries['FRA'].replace('rank_kingdom','rank_empire').replace('french_feudal_nobility ancient_french_taxation','')
+countries['FRA']=add(countries['FRA'],'\t\t\tflag = "tc_french_empire"\n\t\t')
 countries['HAB']=countries['HAB'].replace('rank_kingdom','rank_empire')
 for k in 'FRA GBR PRU HAB RUS NED ITA'.split():
     countries[k]=re.sub(r'\b(noble_leaders_only|noble_private_armies_privilege|primacy_of_nobility|noble_armies|auxilium_et_consilium)\b','',countries[k])

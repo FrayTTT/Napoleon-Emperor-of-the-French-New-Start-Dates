@@ -43,12 +43,22 @@ def verify(out, game):
     assert 'var:nw_fighting > 0 var:nw_ratio >= 1.25' in effects
     assert 'nw_emperor = yes var:nw_authority >= 80' in effects
     assert 'name = nw_authority value = 85' in effects
-    assert 'name = nw_cooldown value = 24' in effects
+    assert 'name = nw_cooldown value = 6' in effects
     assert 'name = nw_mob value = 0' in effects.split('nw_mobilization = {')[1].split('else =')[0]
     for side in ('attacker','defender'):
         assert f'join_war_as_{side} = {{ war = scope:nw_war' in effects
     assert 'has_truce_with = c:FRA' in all_scripts
-    assert 'var:nw_members >= 2' in all_scripts and 'var:nw_tension >= 90' in all_scripts
+    assert 'var:nw_members >= 2' in all_scripts and all_scripts.count('var:nw_tension >= 70')==2
+    assert 'var:nw_peace_ticks >= 6' in effects and effects.count('remove_truce_with = ')==2
+    assert 'name = nw_muster_wait months = 12' in effects and effects.count('add_manpower = 60')==1
+    assert all_scripts.count('nw_imperial_muster = yes')==2
+    assert 'tc_revanche = {' in read(common/'casus_belli/tc_revanche.txt')
+    assert all_scripts.count('type = casus_belli:tc_revanche')==2
+    assert 'scope:target_country = { nw_revanche_target = yes }' in all_scripts
+    flag=read(out/'main_menu/common/coat_of_arms/coat_of_arms/tc_french_empire.txt')
+    assert 'flag = "tc_french_empire"' in read(out/'main_menu/setup/1805/10_countries.txt').split('\n\t\tFRA = {')[1].split('\n\t\t}')[0]
+    for texture in re.findall(r'texture = "(.*?)"',flag):
+        assert next((game/'main_menu/gfx').rglob(texture), None),texture
     actions=read(common/'generic_actions/nw_wars.txt')
     assert set(re.findall(r'(?m)^nw_(\w+) = \{',actions))==set(ACTIONS)
     assert sorted(map(int,re.findall(r'add_gold = (-?\d+)',actions.split('nw_subsidy = {')[1])))==[-600,600]

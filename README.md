@@ -1,6 +1,6 @@
 # Napoleon | Emperor of the French [New Start Dates]
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) · EU5 1.4 · v0.7.2 · English / Русский
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) · EU5 1.4 · v0.7.3 · English / Русский
 
 <img src="media/preview.jpg" width="360" alt="Napoleon | Emperor of the French [New Start Dates]">
 
@@ -8,7 +8,7 @@ How did a young officer from Corsica become Emperor of the French? Lead France, 
 
 **The Third Coalition** is the only playable start in this release. On 1 September 1805, the Grande Armée is marching east and Austria is preparing to enter Bavaria. Can the allies join forces in time? Play through 1850 with revised borders, historic commanders, regional institutions and reworked military budgets for 21 countries.
 
-**Installation** — [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) or extract [Napoleon-0.7.2.zip](https://github.com/FrayTTT/Napoleon-Emperor-of-the-French-New-Start-Dates/releases/download/v0.7.2/Napoleon-0.7.2.zip) into Documents/Paradox Interactive/Europa Universalis V/mod. Enable one copy in a separate playset, disable New Start Dates and choose 1805 in a new game. The folder and mod ID retain their original names for compatibility.
+**Installation** — [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) or extract [Napoleon-0.7.3.zip](https://github.com/FrayTTT/Napoleon-Emperor-of-the-French-New-Start-Dates/releases/download/v0.7.3/Napoleon-0.7.3.zip) into Documents/Paradox Interactive/Europa Universalis V/mod. Enable one copy in a separate playset, disable New Start Dates and choose 1805 in a new game. The folder and mod ID retain their original names for compatibility.
 
 ## Наполеон | Император французов
 
@@ -16,9 +16,15 @@ How did a young officer from Corsica become Emperor of the French? Lead France, 
 
 **Третья коалиция** — единственная доступная кампания. 1 сентября 1805 года Великая армия уходит от Ла-Манша к Рейну. Австрия готовится вступить в Баварию, а русские войска ещё в пути. Успеют ли союзники соединиться? Игра продолжается до конца 1850 года.
 
-Подпишитесь в мастерской или распакуйте архив **Napoleon-0.7.2.zip** в папку mod игры в документах. Включите только одну копию и начните новую кампанию.
+Подпишитесь в мастерской или распакуйте архив **Napoleon-0.7.3.zip** в папку mod игры в документах. Включите только одну копию и начните новую кампанию.
 
-## 0.7.2 · The Napoleonic Wars / Наполеоновские войны
+## 0.7.3 · The Napoleonic Wars / Наполеоновские войны
+
+France now flies an imperial tricolour. Coalitions may propose war at 70 tension. Eligible French truces end six months after detection. Challenges and ultimatums can lift a truce early and grant a two-year casus belli. Under Napoleon, raising mobilisation grants 60,000 recruits once per year.
+
+Франция получила императорский триколор. Порог войны коалиции снижен до 70. Перемирия Франции с подходящими противниками заканчиваются через шесть месяцев после обнаружения. Вызов и ультиматум позволяют снять перемирие досрочно и получить повод для войны на два года. При Наполеоне повышение мобилизации даёт 60 000 рекрутов раз в год.
+
+## 0.7.2 · Начало кампании
 
 French expansion drives coalition diplomacy. Napoleon’s authority affects recruitment, morale and discipline. A new opening event sets reserve targets for all countries with territory. France aims for 50,000 men and nine other powers for 20,000 each. A single October check covers shortfalls. Start a new campaign to receive the opening muster.
 
@@ -112,6 +118,10 @@ These dates are under consideration. Пока эти даты только об�
 - На старте 21 страна получает резерв в шесть месяцев налогов и торговли, годовой запас пополнения и постоянный модификатор снабжения. Для покрытия дефицита повышена налоговая эффективность и снижена стоимость содержания основных типов полков и кораблей на 45–50% до учёта прочих модификаторов. В остальных странах программы, кроме Франции, Австрии, Великобритании и Цин, при дефиците включается экономия на полгода, при сохранении дефицита вводятся акцизы на три месяца. Автоматического списания долгов и ежемесячных выплат из воздуха нет. Война, недостаток товаров и потери могут по-прежнему вызвать дефицит. Все параметры находятся в build.py.
 
 ## Сборка и тестирование
+
+Для точного воспроизведения версии 0.7.3 положите [архив 0.7.2](https://github.com/FrayTTT/Napoleon-Emperor-of-the-French-New-Start-Dates/releases/download/v0.7.2/Napoleon-0.7.2.zip) в папку build без распаковки. Запустите `python rebuild_073.py`, затем `python verify.py`. Этот способ сохраняет исходную карту и экономику, даже если установленный через Steam New Start Dates уже обновился.
+
+### Полная сборка из исходной версии New Start Dates
 
 Нужны Python 3.10+ и установленный [New Start Dates 1.2.0 для EU5 1.4](https://steamcommunity.com/sharedfiles/filedetails/?id=3843467468) от kronprins bubber IV. Используется стандартная библиотека Python. Из корня репозитория выполните
 

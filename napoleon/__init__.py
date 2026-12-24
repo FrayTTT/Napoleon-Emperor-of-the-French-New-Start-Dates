@@ -31,6 +31,24 @@ def generate(put,label):
     for line in source('text.tsv').splitlines():
         if line.strip():
             label(*line.split('|'))
+    put('main_menu/common/coat_of_arms/coat_of_arms/tc_french_empire.txt','''\ufefftc_french_empire = {
+    pattern = "pattern_solid.dds"
+    color1 = "white"
+    colored_emblem = {
+        texture = "ce_tricolor_vertical.dds"
+        color1 = hsv360 { 218 88 38 }
+        color2 = "white"
+        color3 = hsv360 { 355 86 73 }
+    }
+    colored_emblem = {
+        texture = "ce_eagle_crowned_shield.dds"
+        color1 = hsv360 { 42 94 82 }
+        color2 = hsv360 { 31 98 43 }
+        color3 = "yellow_mid"
+        instance = { position = { 0.5 0.47 } scale = { 0.33 0.46 } }
+    }
+}
+''')
     modifiers=[]
     def mod(k,ru,en,values):
         label(k,ru,en)
@@ -38,6 +56,22 @@ def generate(put,label):
         body='\n'.join(f'    {name} = {v}' for name,v in values if v)
         modifiers.append(f'{k} = {{\n    game_data = {{ category = country }}\n{body}\n}}')
     mod('nw_member','Антифранцузская коалиция','Anti-French coalition',[])
+    mod('nw_callup','Императорский набор','Imperial levy',[('max_manpower',60)])
+    put('in_game/common/casus_belli/tc_revanche.txt','''\ufefftc_revanche = {
+    years = 2
+    create_visible = { always = no }
+    create_enabled = { always = no }
+    declare_enabled = {
+        nw_active = yes
+        OR = {
+            AND = { nw_emperor = yes scope:target = { nw_eligible = yes } }
+            AND = { nw_eligible = yes scope:target = { tag = FRA } }
+        }
+    }
+    war_goal_type = take_capital_imperial
+    ai_will_do = { add = { desc = "BASE" value = 60 } }
+}
+''')
     mod('nw_legacy','Наследие революции','Legacy of the Revolution',[(MAN,.15)])
     mod('nw_sailors','Морской набор','Naval recruitment',[('global_sailors_modifier',.40)])
     refresh=[]
@@ -76,7 +110,7 @@ def generate(put,label):
     }''')
     put('main_menu/common/static_modifiers/nw.txt','\n'.join(modifiers)+'\n')
     fx=source('effects.txt')+'\nnw_refresh = {\n'+'\n'.join(refresh)+'\n}\n'
-    fx+='nw_clear = {\n'+'\n'.join(map(remove,['nw_legacy','nw_sailors',*clear]))+'\n}\n'
+    fx+='nw_clear = {\n'+'\n'.join(map(remove,['nw_legacy','nw_sailors','nw_callup',*clear]))+'\n}\n'
     for side,opposite in [('attacker','defender'),('defender','attacker')]:
         fx+=f'''nw_join_{side} = {{
             every_country = {{

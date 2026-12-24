@@ -23,7 +23,7 @@ nwars.1 = {
     option = {
         name = nwars.1.b
         ai_chance = { base = 65 }
-        set_variable = { name = nw_declined months = 18 }
+        set_variable = { name = nw_declined months = 6 }
     }
 }
 nwars.2 = {
@@ -42,7 +42,7 @@ nwars.2 = {
             modifier = { factor = 0.2 monthly_balance < 0 }
             modifier = { factor = 1.5 c:FRA = { var:nw_members >= 4 } }
         }
-        c:FRA = { set_variable = { name = nw_call_delay months = 12 } }
+        c:FRA = { set_variable = { name = nw_call_delay months = 6 } }
         declare_war_with_cb = { target = c:FRA type = casus_belli:cb_coalition }
     }
     option = {

@@ -5,6 +5,21 @@ ACTIONS = {
         NOT = { has_variable = nw_order }''',
         '''change_variable = { name = nw_mob add = 1 }
         set_variable = { name = nw_order months = 2 }
+        nw_refresh = yes
+        nw_imperial_muster = yes''',0),
+    'challenge':('nw_revanche_target = yes',
+        '''nw_end_armistice = yes
+        add_casus_belli = { type = casus_belli:tc_revanche target = c:FRA years = 2 }
+        set_variable = { name = nw_revanche_wait months = 12 }
+        c:FRA = { change_variable = { name = nw_tension add = 10 } nw_refresh = yes }''',0),
+    'ultimatum':('nw_emperor = yes any_country = { nw_revanche_target = yes }',
+        '''scope:target_country = {
+            nw_end_armistice = yes
+            set_variable = { name = nw_revanche_wait months = 12 }
+        }
+        add_casus_belli = { type = casus_belli:tc_revanche target = scope:target_country years = 2 }
+        change_variable = { name = nw_tension add = 10 }
+        change_variable = { name = nw_ambition add = 5 }
         nw_refresh = yes''',0),
     'stand_down':('''tag = FRA var:nw_mob > 0 NOT = { has_variable = nw_order }''',
         '''change_variable = { name = nw_mob add = -1 }
@@ -41,8 +56,20 @@ def generate_actions():
     text=''
     icons=dict(mobilize='ask_tribes_for_manpower',stand_down='sponsor_troop_feast',
                congress='hyw_sign_truce',pledge='join_religious_league',
-               withdraw='leave_international_organization',subsidy='request_aid')
+               withdraw='leave_international_organization',subsidy='request_aid',
+               challenge='join_religious_league',ultimatum='hyw_sign_truce')
     for k,(condition,body,ai) in ACTIONS.items():
+        selector=guard=''
+        if k=='ultimatum':
+            selector='''select_trigger = {
+        looking_for_a = country
+        target_flag = target_country
+        name = "choose_country"
+        none_available_msg_key = "no_valid_countries"
+        column = { data = name }
+        visible = { nw_revanche_target = yes }
+    }'''
+            guard='exists = scope:target_country scope:target_country = { nw_revanche_target = yes }'
         text+=f'''
 nw_{k} = {{
     type = situation
@@ -59,10 +86,11 @@ nw_{k} = {{
         column = {{ data = name }}
         visible = {{ situation:nw_wars = this situation_is_active = yes }}
     }}
+    {selector}
     effect = {{
         scope:actor ?= {{
             if = {{
-                limit = {{ nw_active = yes {condition} }}
+                limit = {{ nw_active = yes {condition} {guard} }}
                 {body}
             }}
         }}

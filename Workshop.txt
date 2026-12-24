@@ -1,16 +1,23 @@
 [h1]Napoleon | Emperor of the French [New Start Dates][/h1]
-[b]EU5 1.4 • Version 0.7.2 • English and Russian • 1 September 1805 to 1850[/b]
+[b]EU5 1.4 • Version 0.7.3 • English and Russian • 1 September 1805 to 1850[/b]
 
 The Grande Armée is leaving the Channel coast. Austria is poised to cross the Inn, Bavaria has secretly sided with France, and Kutuzov is still on the march. Will you risk an early advance, wait for the Russians or keep your country out of the war?
 
 [h2]The Napoleonic Wars[/h2]
 France’s ambitions and territorial gains raise tensions across Europe. Bring other powers into a coalition, finance your partners or negotiate your way out. A coalition can lose its unity and collapse. French expansion may bring its members back together.
 
-As France, Napoleon’s authority helps you recruit men and sustain the morale of the army. Mobilising more of the country can save a campaign, but the costs will be felt at home.
+Napoleon’s authority boosts recruitment and morale. Mobilisation strains the economy.
 
-[h2]New in 0.7.2[/h2]
+[h2]New in 0.7.3[/h2]
 [list]
-[*]An opening muster for every country with territory. France aims for 50,000 men in reserve, nine other powers for 20,000 each. Other countries receive smaller reserves. A second check in October covers any shortfall. This fills the manpower pool without spawning extra armies.
+[*]France flies the imperial tricolour with a golden eagle.
+[*]Coalitions can propose war at 70 tension. Talks can resume six months after a coalition dissolves. Truces between France and eligible rivals end six months after the first monthly check.
+[*]Napoleon can issue an ultimatum. His rivals can challenge France. Either action ends the bilateral truce and grants its initiator a two-year casus belli. You decide when to declare war.
+[*]Under Napoleon, raising mobilisation grants 60,000 recruits immediately, once per year. Reserve capacity rises by the same amount for six months.
+[/list]
+[h2]Starting forces and characters[/h2]
+[list]
+[*]The opening muster fills reserves up to 50,000 men for France and 20,000 for nine other powers. Smaller states receive fewer recruits. October brings a final check.
 [*]191 additional historical figures across 73 countries, including 22 for Russia. Meet officers, diplomats, scientists and artists from Raevsky and Galiano to Beethoven and Hokusai.
 [*]116 country introductions in English and Russian explain what is at stake in September 1805.
 [/list]
@@ -23,18 +30,25 @@ Smaller states, overseas territories and some biographies are approximate. For b
 
 [hr][/hr]
 [h1]Наполеон | Император французов[/h1]
-[b]EU5 1.4 • Версия 0.7.2 • Русский и английский • С 1 сентября 1805 года до конца 1850 года[/b]
+[b]EU5 1.4 • Версия 0.7.3 • Русский и английский • С 1 сентября 1805 года до конца 1850 года[/b]
 
 Великая армия уходит от Ла-Манша. Австрийцы готовы перейти Инн, Бавария тайно заключила союз с Францией, а Кутузов ещё в пути. Рискнёте наступать немедленно, дождётесь русских войск или постараетесь удержать свою страну в стороне от войны?
 
 [h2]Наполеоновские войны[/h2]
 Амбиции Франции и её территориальные приобретения усиливают напряжённость в Европе. Собирайте коалицию, финансируйте союзников или договаривайтесь о выходе из борьбы. Внутренние разногласия могут разрушить союз, а новые завоевания Франции — вновь объединить её противников.
 
-Во Франции авторитет Наполеона влияет на набор рекрутов и боевой дух армии. Дополнительная мобилизация может спасти кампанию, но за неё придётся заплатить снижением производства и недовольством сословий.
+Авторитет Наполеона повышает набор рекрутов и боевой дух. Мобилизация снижает производство и довольство сословий.
 
-[h2]Что нового в 0.7.2[/h2]
+[h2]Что нового в 0.7.3[/h2]
 [list]
-[*]Событие «Рекрутский потенциал» для всех стран с владениями. Франция собирает до 50 тысяч рекрутов, ещё девять держав — до 20 тысяч каждая. У остальных стран резерв меньше. В октябре пройдёт повторный сбор, который покроет только нехватку людей. Дополнительные полки на карте не появляются.
+[*]Франция получила императорский триколор с золотым орлом.
+[*]Коалиция может предложить войну при напряжённости 70. После её распада переговоры возобновляются через полгода. Перемирия Франции с возможными участниками коалиции снимаются через шесть месяцев после первой ежемесячной проверки.
+[*]Наполеон может предъявить ультиматум, а его противники — бросить вызов Франции. Действие снимает взаимное перемирие и даёт инициатору повод для войны на два года. Когда объявить войну, решаете вы.
+[*]При Наполеоне повышение мобилизации раз в год даёт сразу 60 000 рекрутов и на полгода повышает лимит резерва на столько же.
+[/list]
+[h2]Стартовые силы и персонажи[/h2]
+[list]
+[*]«Рекрутский потенциал» пополняет резерв Франции до 50 тысяч, ещё девяти держав — до 20 тысяч. У остальных стран резерв меньше. В октябре проходит повторная проверка.
 [*]191 новый исторический персонаж для 73 стран, в том числе 22 для России. Среди них Раевский, Ермолов, Дёбельн, Гальяно, Бетховен и Хокусай.
 [*]116 исторических справок на двух языках рассказывают о положении стран в сентябре 1805 года.
 [/list]
@@ -46,4 +60,4 @@ Smaller states, overseas territories and some biographies are approximate. For b
 Малые государства, заморские земли и некоторые биографии упрощены. В сообщении об ошибке укажите страну, дату, версию EU5 и другие включённые моды.
 
 [h2]Credits / Благодарности[/h2]
-Based on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3843467468]New Start Dates [1.4][/url] by kronprins bubber IV, used with permission. Thank you for the world setup.
+Based on [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3843467468]New Start Dates [1.4][/url]  Thank you
