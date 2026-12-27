@@ -1,0 +1,48 @@
+tc_crown_nominee = {
+    cost = { add = { desc = "DIPLOREASON_BASE" value = 60 } }
+    base_antagonism = 40
+    antagonism_type = antagonism_assume_union_senority
+    potential = {
+        scope:war = {
+            casus_belli ?= casus_belli:tc_install_claimant
+            attacker_leader = scope:winner
+            original_defender_leader ?= scope:loser
+        }
+    }
+    allow = {
+        tc_claim_valid = yes
+        scope:loser = { capital ?= { controller = scope:winner } }
+    }
+    effect = {
+        # Occupations may already be released during peace execution.
+        if = {
+            limit = { tc_claim_valid = yes }
+            scope:war.var:tc_nominee = {
+                save_scope_as = tc_new_monarch
+                move_country = scope:loser
+            }
+            scope:loser = {
+                set_new_ruler = scope:tc_new_monarch
+                if = {
+                    limit = { ruler ?= scope:tc_new_monarch }
+                    add_opinion = { target = scope:winner modifier = tc_coronation }
+                    scope:winner = {
+                        save_scope_as = tc_patron
+                        add_opinion = { target = scope:loser modifier = tc_coronation }
+                    }
+                    # The engine may still consider the signatories at war during peace effects.
+                    if = {
+                        limit = { is_at_war_with = scope:tc_patron }
+                        trigger_event_silently = { id = nwars.5 days = 1 }
+                    }
+                    else_if = {
+                        limit = { NOT = { is_allied_with = { target = scope:tc_patron } } }
+                        create_alliance = { target = scope:tc_patron }
+                    }
+                }
+            }
+            scope:war = { remove_variable = tc_nominee }
+        }
+    }
+    ai_desire = { value = 100 }
+}

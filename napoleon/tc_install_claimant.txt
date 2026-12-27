@@ -1,0 +1,21 @@
+tc_install_claimant = {
+    years = 3
+    create_visible = { always = no }
+    create_enabled = { always = no }
+    declare_enabled = {
+        is_subject = no
+        exists = var:tc_claim_country
+        exists = var:tc_claim_person
+        var:tc_claim_country ?= scope:target
+        exists = scope:target_character
+        var:tc_claim_person ?= scope:target_character
+        scope:target_character = { tc_candidate = yes owner = root }
+        scope:target = { tc_open_throne = yes }
+        NOT = { is_allied_with = { target = scope:target } }
+        NOT = { is_fighting_war_together_with = scope:target }
+        NOT = { has_truce_with = scope:target }
+    }
+    war_goal_type = tc_take_crown
+    allow_separate_peace = no
+    ai_will_do = { add = 0 }
+}

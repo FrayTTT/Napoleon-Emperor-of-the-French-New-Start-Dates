@@ -1,5 +1,22 @@
 """Situation actions. France's AI manages its own conscription on the monthly tick."""
 ACTIONS = {
+    'nominate':('''is_subject = no
+        NOT = { has_variable = tc_claim_country }
+        NOT = { any_current_war = { casus_belli ?= casus_belli:tc_install_claimant attacker_leader = scope:actor } }''',
+        '''set_variable = { name = tc_claim_country value = scope:target_country years = 3 }
+        set_variable = { name = tc_claim_person value = scope:target_character years = 3 }
+        add_casus_belli = {
+            type = casus_belli:tc_install_claimant
+            target = scope:target_country
+            character = scope:target_character
+            years = 3
+        }''',0),
+    'retract':('has_variable = tc_claim_country',
+        '''if = {
+            limit = { exists = var:tc_claim_country }
+            remove_casus_belli = { type = casus_belli:tc_install_claimant target = var:tc_claim_country }
+        }
+        tc_clear_nomination = yes''',0),
     'mobilize':('''tag = FRA at_war = yes var:nw_mob < 4
         OR = { var:nw_mob < 3 nw_emergency = yes }
         NOT = { has_variable = nw_order }''',
@@ -12,7 +29,7 @@ ACTIONS = {
         add_casus_belli = { type = casus_belli:tc_revanche target = c:FRA years = 2 }
         set_variable = { name = nw_revanche_wait months = 12 }
         c:FRA = { change_variable = { name = nw_tension add = 10 } nw_refresh = yes }''',0),
-    'ultimatum':('nw_emperor = yes any_country = { nw_revanche_target = yes }',
+    'ultimatum':('nw_emperor = yes custom_tooltip = { text = nw_tip_ultimatum_target any_country = { nw_revanche_target = yes } }',
         '''scope:target_country = {
             nw_end_armistice = yes
             set_variable = { name = nw_revanche_wait months = 12 }
@@ -54,12 +71,42 @@ ACTIONS = {
 
 def generate_actions():
     text=''
-    icons=dict(mobilize='ask_tribes_for_manpower',stand_down='sponsor_troop_feast',
+    icons=dict(nominate='claim_high_kingship',retract='proclaim_decree',
+               mobilize='ask_tribes_for_manpower',stand_down='sponsor_troop_feast',
                congress='hyw_sign_truce',pledge='join_religious_league',
                withdraw='leave_international_organization',subsidy='request_aid',
                challenge='join_religious_league',ultimatum='hyw_sign_truce')
     for k,(condition,body,ai) in ACTIONS.items():
         selector=guard=''
+        if k=='nominate':
+            selector='''select_trigger = {
+        looking_for_a = country
+        target_flag = target_country
+        name = "tc_choose_crown"
+        none_available_msg_key = "no_valid_countries"
+        column = { data = name }
+        visible = {
+            tc_open_throne = yes
+            NOT = { this = scope:actor }
+            NOT = { is_at_war_with = scope:actor }
+        }
+    }
+    select_trigger = {
+        looking_for_a = character
+        source = actor
+        target_flag = target_character
+        name = "tc_choose_claimant"
+        none_available_msg_key = "no_valid_characters"
+        column = { data = character_info }
+        visible = { tc_candidate = yes owner = scope:actor }
+    }'''
+            guard='''exists = scope:target_country exists = scope:target_character
+                    scope:target_country = {
+                        tc_open_throne = yes
+                        NOT = { this = scope:actor }
+                        NOT = { is_at_war_with = scope:actor }
+                    }
+                    scope:target_character = { tc_candidate = yes owner = scope:actor }'''
         if k=='ultimatum':
             selector='''select_trigger = {
         looking_for_a = country

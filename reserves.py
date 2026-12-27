@@ -28,8 +28,10 @@ def generate_reserves(put,label):
 }}''')
         branch='if' if not schedule else 'else_if' if condition else 'else'
         limit=f'limit = {{ {condition} }}' if condition else ''
+        # Only tc_start schedules a muster. The later manpower refill never pays gold.
+        treasury='\n        add_gold = 30000' if amount >= 20 else ''
         schedule.append(f'''    {branch} = {{
-        {limit}
+        {limit}{treasury}
         set_variable = {{ name = tc_reserve_target value = {amount} }}
         add_country_modifier = {{ modifier = {key} months = 6 mode = add_and_extend }}
         trigger_event_non_silently = {{ id = tcreserves.{amount} days = 2 }}

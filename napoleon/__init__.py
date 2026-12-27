@@ -28,6 +28,9 @@ def remove(k):
 def generate(put,label):
     def source(name):
         return (BASE/name).read_text(encoding='utf-8-sig')
+    for folder,name in [('casus_belli','tc_install_claimant'),('peace_treaties','tc_crown_nominee'),
+                        ('wargoals','tc_take_crown'),('biases','tc_coronation')]:
+        put(f'in_game/common/{folder}/{name}.txt','\ufeff'+source(name+'.txt'))
     for line in source('text.tsv').splitlines():
         if line.strip():
             label(*line.split('|'))

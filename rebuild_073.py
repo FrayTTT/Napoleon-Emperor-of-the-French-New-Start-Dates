@@ -1,7 +1,8 @@
-"""Rebuild only the 0.7.3 changes against the exact published 0.7.2 package."""
+"""Rebuild the current local changes against the exact published 0.7.2 package."""
 from pathlib import Path
 import hashlib,json,zipfile
 from napoleon import generate
+from reserves import generate_reserves
 
 root=Path(__file__).resolve().parent
 archive=root/'build/Napoleon-0.7.2.zip'
@@ -15,6 +16,7 @@ labels={'english':{},'russian':{}}
 def label(key,ru,en):
     labels['russian'][key]=ru
     labels['english'][key]=en
+generate_reserves(put,label)
 generate(put,label)
 for lang,entries in labels.items():
     path=f'main_menu/localization/{lang}/coalition_l_{lang}.yml'
@@ -29,7 +31,7 @@ assert countries.count(header)==1
 end=countries.index('\n\t\t}',countries.index(header))
 put(path,countries[:end]+'\n\t\t\tflag = "tc_french_empire"'+countries[end:])
 meta='.metadata/metadata.json'
-put(meta,json.dumps(dict(json.loads(files[meta]),version='0.7.3'),indent=2))
+put(meta,json.dumps(dict(json.loads(files[meta]),version='0.7.5'),indent=2))
 for path,data in files.items():
     p=out/path
     assert p.resolve().is_relative_to(out.resolve())

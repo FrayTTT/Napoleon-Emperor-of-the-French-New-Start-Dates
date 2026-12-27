@@ -8,6 +8,9 @@ def verify(out, game):
         return path.read_text(encoding='utf-8-sig')
     scripts=[p for p in out.rglob('nw*') if p.suffix in ('.txt','.gui')]
     assert len(scripts)==10, scripts
+    scripts.extend(out/f'in_game/common/{folder}/{key}.txt' for folder,key in
+                   [('casus_belli','tc_install_claimant'),('wargoals','tc_take_crown'),('peace_treaties','tc_crown_nominee')])
+    scripts.append(out/'in_game/common/biases/tc_coronation.txt')
     for p in scripts:
         assert p.read_bytes().startswith(b'\xef\xbb\xbf'),p
         depth=0
@@ -18,6 +21,17 @@ def verify(out, game):
         assert depth==0,p
     all_scripts='\n'.join(map(read,scripts))
     common=out/'in_game/common'
+    coronation=read(common/'peace_treaties/tc_crown_nominee.txt')
+    assert coronation.count('modifier = tc_coronation') == 2
+    assert coronation.index('set_new_ruler') < coronation.index('ruler ?= scope:tc_new_monarch') < coronation.index('add_opinion')
+    assert 'id = nwars.5 days = 1' in coronation
+    followup=read(out/'in_game/events/nw.txt').split('nwars.5 = {')[1]
+    for script in (coronation,followup):
+        assert 'create_alliance = { target = scope:tc_patron }' in script
+        assert 'NOT = { is_allied_with = { target = scope:tc_patron } }' in script
+    assert 'NOT = { is_at_war_with = scope:tc_patron }' in followup
+    bias=read(common/'biases/tc_coronation.txt')
+    assert all(x in bias for x in ('value = 100','max = 100','yearly_decay = 2'))
     effects=read(common/'scripted_effects/nw.txt')
     mods=read(out/'main_menu/common/static_modifiers/nw.txt')
     defined=set(re.findall(r'(?m)^(nw_\w+) = \{',mods))
@@ -69,7 +83,11 @@ def verify(out, game):
         found=set(re.findall(r'(?m)^ ([\w.]+):',labels))
         required=set(re.findall(r'(?:text|tooltip|name|title|desc) = "?(nw[\w.]+)',all_scripts))
         required={k for k in required if not k.startswith('nw_') or k.startswith(('nw_label_','nw_tip_','nw_settlement','nw_france','nw_enemies'))}
-        required.update(('nw_wars','nw_wars_desc'))
+        required.update(('nw_wars','nw_wars_desc','tc_coronation'))
+        required.update(('tc_choose_crown','tc_choose_claimant','tc_install_claimant',
+                         'tc_install_claimant_desc','tc_install_claimant_PROV','war_goal_tc_take_crown',
+                         'war_goal_tc_take_crown_desc','tc_crown_nominee','tc_crown_nominee_entry',
+                         'tc_crown_nominee_entry_short','tc_crown_nominee_desc'))
         for k in ACTIONS:
             required.update(('nw_'+k,'nw_'+k+'_desc','PERFORM_nw_'+k+'_ACTION_TITLE'))
         required.update('STATIC_MODIFIER_NAME_'+k for k in defined)

@@ -1,4 +1,20 @@
 nw_wars|Наполеоновские войны|The Napoleonic Wars
+nw_nominate|Посадить на трон своего человека|Place a candidate on a foreign throne
+nw_nominate_desc|Выберите независимую монархию и взрослого персонажа своей державы. Вы получите повод для войны на три года. Союзы и перемирия сохраняются. Чтобы возвести претендента на престол, объявите войну с этим поводом, захватите столицу и предъявите требование на мирных переговорах.|Choose an independent monarchy and an adult in your service. Gain a three-year casus belli. Alliances and truces remain in force. Declare war using this claim, occupy the capital and demand the coronation in the peace treaty.
+nw_retract|Отозвать претендента|Withdraw the nomination
+nw_retract_desc|Снять притязания и отказаться от повода для войны. После этого можно выдвинуть другого кандидата. Во время войны заменить претендента нельзя.|Abandon the claim and its casus belli so you can nominate another candidate. The nominee cannot be changed during the war.
+tc_choose_crown|Выберите монархию|Choose the target monarchy
+tc_choose_claimant|Выберите претендента на престол|Choose a claimant
+tc_install_claimant|Посадить на трон своего человека|Install a claimant
+tc_install_claimant_PROV|Возвести на престол — [CHARACTER.GetName]|Crown [CHARACTER.GetName]
+tc_install_claimant_desc|Силой оружия добейтесь короны для выбранного претендента. Для смены правителя потребуется особое условие мира.|Win a crown for your chosen candidate. The change of ruler requires a specific peace term.
+war_goal_tc_take_crown|Захватить столицу и возвести на престол — [CHARACTER.GetName]|Take the capital and crown [CHARACTER.GetName]
+war_goal_tc_take_crown_desc|Удерживайте столицу противника до заключения мира. Претендент должен оставаться в живых и на вашей службе.|Hold the enemy capital until peace is signed. Your candidate must remain alive and in your service.
+tc_crown_nominee|Возвести претендента на престол|Crown the claimant
+tc_crown_nominee_entry|Передать корону выбранному претенденту|Transfer the crown to the nominated claimant
+tc_crown_nominee_entry_short|Смена монарха|Change of monarch
+tc_crown_nominee_desc|Претендент станет правителем побеждённой державы. Она сохранит независимость и заключит союз с победителем. Обе державы получат +100 к мнению друг о друге. Бонус уменьшается на 2 в год.|The claimant will rule the defeated country. It will remain independent and ally with the victor. Both countries gain +100 opinion of each other, decaying by 2 per year.
+tc_coronation|Союз в честь коронации|Coronation alliance
 nw_quiet|Месяцы устойчивого мира|Months of lasting peace
 nw_tip_quiet|Месяцев мира подряд при напряжённости ниже 20 и без коалиции против Франции — [GetCountry('FRA').MakeScope.GetVariable('nw_quiet').GetValue] из 36|Consecutive months of peace below 20 tension with no coalition against France — [GetCountry('FRA').MakeScope.GetVariable('nw_quiet').GetValue] of 36
 nw_wars_desc|Великая армия идёт к Дунаю. Сумеют ли противники Франции объединиться, пока Наполеон не разбил их поодиночке? Рост французских владений ведёт к созданию новых коалиций. Долгий мир даёт Европе шанс договориться.|The Grande Armée marches toward the Danube. Can the powers unite before Napoleon defeats them one by one? French expansion draws new coalitions together. Sustained peace opens the way to a settlement.
@@ -32,6 +48,7 @@ nw_mobilize|Объявить мобилизацию|Order mobilisation
 nw_challenge|Бросить вызов Франции|Challenge France
 nw_challenge_desc|Снять взаимное перемирие с Францией и получить повод для войны на два года. Напряжённость увеличится на 10. Повторный вызов между этими странами возможен через год. Войну нужно объявить отдельно.|End any mutual truce with France and gain a two-year casus belli. Tension rises by 10. The two countries can issue another challenge in one year. Declare war separately.
 nw_ultimatum|Предъявить ультиматум|Issue an ultimatum
+nw_tip_ultimatum_target|Есть участник коалиции или потенциальный противник под перемирием, которому можно предъявить ультиматум.|A coalition member or a potential opponent under truce is eligible for an ultimatum.
 nw_ultimatum_desc|Выберите участника коалиции или державу из числа её возможных участников, с которой действует перемирие. Перемирие снимается, а Франция получает повод для войны на два года. Амбиции вырастут на 5, напряжённость на 10. Повторно выбрать ту же страну можно через год. Войну нужно объявить отдельно.|Choose a coalition member or a potential member under truce. End the truce and gain a two-year casus belli. Gain 5 ambition and 10 tension. The same country may be challenged again in one year. Declare war separately.
 tc_revanche|Возобновление военных действий|Renewed hostilities
 tc_revanche_desc|Захватите столицу противника, чтобы навязать ему новые условия мира.|Take the enemy capital to impose new peace terms.

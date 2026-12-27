@@ -1,6 +1,6 @@
 # Napoleon | Emperor of the French [New Start Dates]
 
-[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) · EU5 1.4 · v0.7.3 · English / Русский
+[Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) · EU5 1.4 · v0.7.5 · English / Русский
 
 <img src="media/preview.jpg" width="360" alt="Napoleon | Emperor of the French [New Start Dates]">
 
@@ -8,7 +8,7 @@ How did a young officer from Corsica become Emperor of the French? Lead France, 
 
 **The Third Coalition** is the only playable start in this release. On 1 September 1805, the Grande Armée is marching east and Austria is preparing to enter Bavaria. Can the allies join forces in time? Play through 1850 with revised borders, historic commanders, regional institutions and reworked military budgets for 21 countries.
 
-**Installation** — [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) or extract [Napoleon-0.7.3.zip](https://github.com/FrayTTT/Napoleon-Emperor-of-the-French-New-Start-Dates/releases/download/v0.7.3/Napoleon-0.7.3.zip) into Documents/Paradox Interactive/Europa Universalis V/mod. Enable one copy in a separate playset, disable New Start Dates and choose 1805 in a new game. The folder and mod ID retain their original names for compatibility.
+**Installation** — [Subscribe on Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3855707261) or extract [Napoleon-0.7.5.zip](https://github.com/FrayTTT/Napoleon-Emperor-of-the-French-New-Start-Dates/releases/download/v0.7.5/Napoleon-0.7.5.zip) into Documents/Paradox Interactive/Europa Universalis V/mod. Enable one copy in a separate playset, disable New Start Dates and choose 1805 in a new game. The folder and mod ID retain their original names for compatibility.
 
 ## Наполеон | Император французов
 
@@ -16,7 +16,17 @@ How did a young officer from Corsica become Emperor of the French? Lead France, 
 
 **Третья коалиция** — единственная доступная кампания. 1 сентября 1805 года Великая армия уходит от Ла-Манша к Рейну. Австрия готовится вступить в Баварию, а русские войска ещё в пути. Успеют ли союзники соединиться? Игра продолжается до конца 1850 года.
 
-Подпишитесь в мастерской или распакуйте архив **Napoleon-0.7.3.zip** в папку mod игры в документах. Включите только одну копию и начните новую кампанию.
+Подпишитесь в мастерской или распакуйте архив **Napoleon-0.7.5.zip** в папку mod игры в документах. Включите только одну копию и начните новую кампанию.
+
+## 0.7.5 · A crown for an ally / Корона для союзника
+
+- Choose an independent monarchy and an adult in your service in the Napoleonic Wars panel. You have three years to declare war for their crown.
+- Occupy the capital and demand the coronation for 60 war score. The new monarch remains independent and allies with you. Both countries gain +100 opinion, fading by 2 per year.
+- Ten major powers receive an extra 30,000 gold at the start of a new campaign.
+
+- В «Наполеоновских войнах» выберите независимую монархию и взрослого персонажа на вашей службе. На объявление войны за престол даётся три года.
+- Займите столицу и потребуйте коронации за 60 очков войны. Держава сохранит независимость и заключит с вами союз. Обе стороны получат +100 к мнению друг о друге. Бонус снижается на 2 в год.
+- Десять ведущих держав получают по 30 000 дополнительных монет в начале новой кампании.
 
 ## 0.7.3 · The Napoleonic Wars / Наполеоновские войны
 
@@ -119,7 +129,7 @@ These dates are under consideration. Пока эти даты только об�
 
 ## Сборка и тестирование
 
-Для точного воспроизведения версии 0.7.3 положите [архив 0.7.2](https://github.com/FrayTTT/Napoleon-Emperor-of-the-French-New-Start-Dates/releases/download/v0.7.2/Napoleon-0.7.2.zip) в папку build без распаковки. Запустите `python rebuild_073.py`, затем `python verify.py`. Этот способ сохраняет исходную карту и экономику, даже если установленный через Steam New Start Dates уже обновился.
+Для точного воспроизведения версии 0.7.5 положите [архив 0.7.2](https://github.com/FrayTTT/Napoleon-Emperor-of-the-French-New-Start-Dates/releases/download/v0.7.2/Napoleon-0.7.2.zip) в папку build без распаковки. Запустите `python rebuild_073.py`, затем `python verify.py`. Этот способ сохраняет исходную карту и экономику, даже если установленный через Steam New Start Dates уже обновился.
 
 ### Полная сборка из исходной версии New Start Dates
 

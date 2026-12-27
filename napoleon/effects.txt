@@ -1,3 +1,7 @@
+tc_clear_nomination = {
+    if = { limit = { has_variable = tc_claim_country } remove_variable = tc_claim_country }
+    if = { limit = { has_variable = tc_claim_person } remove_variable = tc_claim_person }
+}
 # Country effects. Campaign state belongs to France, membership to individual signatories.
 nw_begin = {
     if = {

@@ -170,6 +170,10 @@ caps=read(out/'main_menu/common/static_modifiers/tc_reserves.txt')
 for script in [reserve,events,caps]:
     assert script.count('{')==script.count('}')
 assert 'fire_only_once' not in events and 'remove_variable = tc_reserve_target' in events
+paid=re.findall(r'limit = \{ ([^\n]+) \}\s+add_gold = 30000\b',reserve)
+assert sorted(re.findall(r'tag = (\w+)', ' '.join(paid))) == sorted('FRA GBR HAB RUS PRU SPA TUR QNG SWE IRA'.split())
+assert reserve.count('add_gold') == 2 and 'add_gold' not in events+reserve.split('tc_fill_reserve = {')[1]
+assert opening.count('tc_schedule_reserve = yes') == 1
 assert 'tcreserves.100 days = 31' in reserve and 'min = 0' in reserve
 assert 'subtract = { value = max_manpower multiply = manpower_percentage }' in reserve
 for n,_ in TIERS:

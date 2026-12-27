@@ -67,3 +67,17 @@ nwars.4 = {
     illustration_tags = { 10 = regular 10 = exterior }
     option = { name = nwars.4.a }
 }
+nwars.5 = {
+    type = country_event
+    hidden = yes
+    title = empty_text
+    desc = empty_text
+    outcome = neutral
+    trigger = {
+        exists = scope:tc_patron
+        ruler ?= scope:tc_new_monarch
+        NOT = { is_at_war_with = scope:tc_patron }
+        NOT = { is_allied_with = { target = scope:tc_patron } }
+    }
+    immediate = { create_alliance = { target = scope:tc_patron } }
+}

@@ -1,3 +1,28 @@
+tc_open_throne = {
+    government_type = government_type:monarchy
+    is_subject = no
+    is_in_union = no
+    exists = capital
+    NOT = { tag = PAP }
+}
+tc_candidate = {
+    is_alive = yes
+    is_adult = yes
+    is_ruler = no
+    is_regent = no
+}
+tc_claim_valid = {
+    scope:war = {
+        casus_belli ?= casus_belli:tc_install_claimant
+        attacker_leader = scope:winner
+        original_defender_leader ?= scope:loser
+        var:tc_sponsor ?= scope:winner
+        var:tc_crown ?= scope:loser
+    }
+    scope:loser = { tc_open_throne = yes }
+    exists = scope:war.var:tc_nominee
+    scope:war.var:tc_nominee = { tc_candidate = yes owner = scope:winner }
+}
 nw_active = {
     has_global_variable = tc_ready
     exists = c:FRA

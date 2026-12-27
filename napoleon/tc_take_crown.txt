@@ -1,0 +1,12 @@
+tc_take_crown = {
+    type = take_capital
+    must_specify_war_goal_character = yes
+    must_specify_war_goal_country = yes
+    war_name = "CLAIM_THRONE_WAR_NAME"
+    attacker = {
+        allowed_subjugation = { always = no }
+        allowed_locations = { always = no }
+    }
+    defender = { conquer_cost = 1 }
+    ticking_war_score = 1
+}

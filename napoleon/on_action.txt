@@ -1,6 +1,20 @@
 on_war_declared = { on_actions = { nw_declaration } }
 nw_declaration = {
     effect = {
+        # Freeze the candidate on the war before clearing the pre-war nomination.
+        if = {
+            limit = {
+                scope:war ?= { casus_belli ?= casus_belli:tc_install_claimant }
+                scope:actor.var:tc_claim_country ?= scope:recipient
+                exists = scope:actor.var:tc_claim_person
+            }
+            scope:war = {
+                set_variable = { name = tc_sponsor value = scope:actor }
+                set_variable = { name = tc_crown value = scope:recipient }
+                set_variable = { name = tc_nominee value = scope:actor.var:tc_claim_person }
+            }
+            scope:actor = { tc_clear_nomination = yes }
+        }
         if = {
             limit = { nw_active = yes scope:actor ?= { tag = FRA } }
             c:FRA = {
